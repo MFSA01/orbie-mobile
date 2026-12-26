@@ -64,14 +64,27 @@ class FixtureCatalogRepository implements CatalogRepository {
   const FixtureCatalogRepository({
     this.latency = const Duration(milliseconds: 100),
     this.stateOverrides = const {},
+    this.source = CatalogSource.server,
+    this.serverAvailable = true,
   });
 
   final Duration latency;
   final Map<String, Map<String, Object?>> stateOverrides;
+  final CatalogSource source;
+  final bool serverAvailable;
 
   @override
-  Future<CatalogSnapshot> loadCatalog() async {
+  Future<CatalogLoadResult> loadCatalog() async {
     await Future<void>.delayed(latency);
-    return fixtureSnapshot(stateOverrides: stateOverrides);
+    return CatalogLoadResult(
+      snapshot: fixtureSnapshot(stateOverrides: stateOverrides),
+      source: source,
+    );
+  }
+
+  @override
+  Future<bool> checkServer() async {
+    await Future<void>.delayed(latency);
+    return serverAvailable;
   }
 }

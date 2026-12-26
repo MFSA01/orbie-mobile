@@ -7,6 +7,7 @@ import '../../../domain/entities/catalog_product.dart';
 import '../../../domain/services/catalog_context.dart';
 import '../../illustration/product_art.dart';
 import '../../state/catalog_state.dart';
+import '../../state/server_guard.dart';
 import '../../state/session_state.dart';
 import '../../widgets/context_ext.dart';
 import '../../widgets/orbie_button.dart';
@@ -82,6 +83,12 @@ class _EditProfileFormState extends ConsumerState<EditProfileForm> {
           .read(sessionProvider.notifier)
           .updateProfile(name: name, avatarProductId: _avatar);
       if (mounted) Navigator.pop(context, true);
+    } on ServerUnavailableException {
+      if (!mounted) return;
+      setState(() {
+        _busy = false;
+        _error = l10n.serverUnavailableMessage;
+      });
     } on Object {
       if (!mounted) return;
       setState(() {

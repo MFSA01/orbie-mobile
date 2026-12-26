@@ -61,6 +61,7 @@ flutter:
   assets:
     - assets/images/
     - assets/products/
+    - assets/catalog/
 
   fonts:
     - family: Space Grotesk

@@ -9,6 +9,7 @@ import '../../../domain/entities/account.dart';
 import '../../../domain/entities/saved_design.dart';
 import '../../illustration/orbie_icons.dart';
 import '../../state/saved_designs_state.dart';
+import '../../state/server_guard.dart';
 import '../../state/session_state.dart';
 import '../../state/settings_state.dart';
 import '../../state/toast_state.dart';
@@ -211,6 +212,8 @@ class ProfileScreen extends ConsumerWidget {
     try {
       await action();
       toast.show(ToastData(done));
+    } on ServerUnavailableException {
+      toast.error((l) => l.serverUnavailableMessage);
     } on Object {
       toast.error((l) => l.changeFailed);
     }

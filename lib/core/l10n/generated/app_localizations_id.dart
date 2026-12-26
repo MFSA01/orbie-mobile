@@ -98,6 +98,17 @@ class AppLocalizationsId extends AppLocalizations {
   String get retry => 'Muat ulang';
 
   @override
+  String get serverProblemBanner =>
+      'Server sedang ada masalah. Data yang tampil adalah data contoh dan harga bisa berbeda.';
+
+  @override
+  String get serverProblemRetry => 'Coba lagi';
+
+  @override
+  String get serverUnavailableMessage =>
+      'Server sedang ada masalah. Coba lagi nanti.';
+
+  @override
   String get heroWindow => 'orbié bag charm';
 
   @override

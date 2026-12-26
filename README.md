@@ -4,7 +4,9 @@ Aplikasi Flutter (Android-first) untuk meracik bag charm dalam 2D. Kebutuhan ada
 
 ## Menjalankan aplikasi
 
-Katalog dibaca dari backend `GET {API_BASE_URL}/api/v1/catalog/active`. Nilai bawaan `API_BASE_URL` adalah `http://10.0.2.2:8000` dengan batas waktu 10 detik. Tidak ada data katalog dummy sebagai cadangan: bila koneksi, timeout, HTTP 503, atau respons rusak terjadi, aplikasi menampilkan layar Blocked dengan tombol coba lagi.
+Katalog dibaca dari backend `GET {API_BASE_URL}/api/v1/catalog/active`. Nilai bawaan `API_BASE_URL` adalah `http://10.0.2.2:8000` dengan batas waktu 10 detik. Bila koneksi gagal, timeout, status bukan 200, atau respons rusak, aplikasi memakai salinan cadangan `assets/catalog/catalog_snapshot.json` lewat parser yang sama. Salinan itu diambil dari respons server aktif dan memuat ID, warna, `fixtureVersion`, serta `catalogVersion` yang sama dengan server.
+
+Selama server bermasalah, aplikasi tetap bisa dipakai dengan data cadangan dan menampilkan spanduk kecil berisi pemberitahuan bahwa data yang tampil adalah data contoh serta tombol **Coba lagi**. Layar Blocked hanya muncul bila server dan salinan cadangan sama-sama gagal dibaca.
 
 ```bash
 flutter pub get
@@ -29,9 +31,17 @@ flutter analyze
 flutter test
 ```
 
-Tes tidak membutuhkan server atau database. Salinan fixture endpoint ada di `test/fixtures/real-assets-v1_manifest.json`; lapisan HTTP diuji dengan klien palsu `package:http/testing.dart`.
+Tes tidak membutuhkan server atau database. Salinan fixture endpoint ada di `test/fixtures/real-assets-v1_manifest.json`; salinan cadangan aplikasi diuji lewat `RemoteCatalogRepository` dan klien palsu `package:http/testing.dart`. Tes widget mencakup spanduk saat memakai cadangan, pemulihan lewat **Coba lagi** dan lifecycle `resumed`, guard `/up` untuk Masuk/Daftar/profil/hapus akun, serta aksi lokal yang tetap jalan offline.
 
 Teks UI ada di `lib/core/l10n/app_id.arb` dan `app_en.arb`. Jalankan `flutter gen-l10n` setelah mengubahnya.
+
+## Ketika server bermasalah
+
+Aplikasi menyimpan satu status server global (`online` atau `bermasalah`). Saat aplikasi dibuka kembali (`resumed`), katalog dicoba dimuat ulang; bila server sudah pulih, katalog asli dipakai dan spanduk hilang tanpa melepas racikan aktif, riwayat undo, tab, pilihan, maupun slot tertaut.
+
+Sebelum Masuk, Daftar, menyimpan perubahan Profil, atau menghapus akun, aplikasi selalu mengecek segar `GET {API_BASE_URL}/up` dengan batas waktu 5 detik lewat guard bersama di `lib/presentation/state/server_guard.dart`. Bila server bermasalah, aksi ditolak dengan notifikasi **"Server sedang ada masalah. Coba lagi nanti."** dan isian formulir tidak dikosongkan. Guard yang sama disiapkan untuk penyimpanan cloud berikutnya.
+
+Keluar akun, meracik, melihat katalog, serta menyimpan, membuka, mengganti nama, dan menghapus desain tetap berjalan secara lokal tanpa server.
 
 ## Data akun dan desain
 

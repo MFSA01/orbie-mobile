@@ -13,6 +13,7 @@ import 'package:orbie_mobile/core/router/app_router.dart';
 import 'package:orbie_mobile/data/mock/mock_account_repository.dart';
 import 'package:orbie_mobile/data/mock/mock_design_repository.dart';
 import 'package:orbie_mobile/domain/entities/composition.dart';
+import 'package:orbie_mobile/domain/repositories/account_repository.dart';
 import 'package:orbie_mobile/domain/repositories/catalog_repository.dart';
 import 'package:orbie_mobile/presentation/state/catalog_state.dart';
 import 'package:orbie_mobile/presentation/state/composer_state.dart';
@@ -58,6 +59,7 @@ class AppRobot {
     double textScale = 1,
     bool loggedIn = false,
     int saved = 3,
+    AccountRepository? account,
     CatalogRepository? catalog,
     bool settle = true,
     bool motion = false,
@@ -79,7 +81,7 @@ class AppRobot {
       ProviderScope(
         overrides: [
           accountRepositoryProvider.overrideWithValue(
-            MockAccountRepository(loggedIn: loggedIn),
+            account ?? MockAccountRepository(loggedIn: loggedIn),
           ),
           designRepositoryProvider.overrideWithValue(
             MockDesignRepository(sampleCount: saved),

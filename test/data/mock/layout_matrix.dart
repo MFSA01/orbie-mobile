@@ -1,7 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:orbie_mobile/domain/entities/catalog_product.dart';
-import 'package:orbie_mobile/domain/entities/catalog_snapshot.dart';
 import 'package:orbie_mobile/domain/repositories/catalog_repository.dart';
 import 'package:orbie_mobile/presentation/screens/home/roles_section.dart';
 import 'package:orbie_mobile/presentation/state/composer_state.dart';
@@ -9,16 +8,15 @@ import 'package:orbie_mobile/presentation/widgets/brand_links.dart';
 import 'package:orbie_mobile/presentation/widgets/context_ext.dart';
 import 'package:orbie_mobile/presentation/widgets/orbie_card.dart';
 
-import 'fixture_catalog.dart';
 import 'harness.dart';
 
 class _BrokenCatalog implements CatalogRepository {
   @override
-  Future<CatalogSnapshot> loadCatalog() async => const CatalogSnapshot(
-    identity: fixtureIdentity,
-    products: [],
-    starterDesign: {},
-  );
+  Future<CatalogLoadResult> loadCatalog() async =>
+      throw StateError('server dan cadangan rusak');
+
+  @override
+  Future<bool> checkServer() async => false;
 }
 
 typedef _Scene = ({

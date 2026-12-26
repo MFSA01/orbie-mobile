@@ -69,9 +69,11 @@ final routerProvider = Provider<GoRouter>((ref) {
       for (final mode in AuthMode.values)
         GoRoute(
           path: mode.path,
-          builder: (_, state) => AuthScreen(
-            initialMode: mode,
-            origin: AuthOrigin.parse(state.uri.queryParameters['dari']),
+          builder: (_, state) => ToastHost(
+            child: AuthScreen(
+              initialMode: mode,
+              origin: AuthOrigin.parse(state.uri.queryParameters['dari']),
+            ),
           ),
         ),
     ],

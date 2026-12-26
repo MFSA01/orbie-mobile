@@ -12,7 +12,9 @@ import '../../illustration/orbie_icons.dart';
 import '../../illustration/orbie_star.dart';
 import '../../state/catalog_state.dart';
 import '../../state/composer_state.dart';
+import '../../state/server_guard.dart';
 import '../../state/session_state.dart';
+import '../../state/toast_state.dart';
 import '../../widgets/backdrops.dart';
 import '../../widgets/choices.dart';
 import '../../widgets/context_ext.dart';
@@ -153,6 +155,10 @@ class _AuthScreenState extends ConsumerState<AuthScreen> {
       }
       if (!mounted) return;
       context.canPop() ? context.pop(true) : context.go('/profil');
+    } on ServerUnavailableException {
+      if (!mounted) return;
+      setState(() => _busy = false);
+      ref.read(toastProvider.notifier).error((l) => l.serverUnavailableMessage);
     } on AccountException catch (e) {
       if (!mounted) return;
       setState(() {

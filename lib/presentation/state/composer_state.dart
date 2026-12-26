@@ -44,7 +44,7 @@ class ComposerNotifier extends Notifier<ComposerState> {
 
   @override
   ComposerState build() =>
-      _fresh(ref.watch(catalogContextProvider).starter, null);
+      _fresh(ref.read(catalogContextProvider).starter, null);
 
   ComposerState _fresh(Composition c, int? slotId) => ComposerState(
     composition: c,

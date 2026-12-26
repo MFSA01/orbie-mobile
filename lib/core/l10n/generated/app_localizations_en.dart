@@ -97,6 +97,17 @@ class AppLocalizationsEn extends AppLocalizations {
   String get retry => 'Try again';
 
   @override
+  String get serverProblemBanner =>
+      'The server is having problems. The data shown is sample data and prices may differ.';
+
+  @override
+  String get serverProblemRetry => 'Try again';
+
+  @override
+  String get serverUnavailableMessage =>
+      'The server is having problems. Please try again later.';
+
+  @override
   String get heroWindow => 'orbié bag charm';
 
   @override

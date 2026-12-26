@@ -1,6 +1,5 @@
 import 'package:flutter_test/flutter_test.dart';
 import 'package:orbie_mobile/domain/entities/catalog_product.dart';
-import 'package:orbie_mobile/domain/entities/catalog_snapshot.dart';
 import 'package:orbie_mobile/domain/repositories/catalog_repository.dart';
 import 'package:orbie_mobile/presentation/state/catalog_state.dart';
 import 'package:orbie_mobile/presentation/widgets/product_card.dart';
@@ -8,43 +7,93 @@ import 'package:orbie_mobile/presentation/widgets/product_card.dart';
 import 'fixture_catalog.dart';
 import 'harness.dart';
 
-class _FlakyCatalog implements CatalogRepository {
-  int calls = 0;
+class _SwitchableCatalog implements CatalogRepository {
+  bool online = false;
+  int loadCalls = 0;
+  int healthCalls = 0;
 
   @override
-  Future<CatalogSnapshot> loadCatalog() async {
-    calls++;
+  Future<CatalogLoadResult> loadCatalog() async {
+    loadCalls++;
     await Future<void>.delayed(const Duration(milliseconds: 10));
-    if (calls == 1) {
-      throw const _ConnectionFailure();
-    }
-    return fixtureSnapshot();
+    return CatalogLoadResult(
+      snapshot: fixtureSnapshot(),
+      source: online ? CatalogSource.server : CatalogSource.fallback,
+    );
+  }
+
+  @override
+  Future<bool> checkServer() async {
+    healthCalls++;
+    await Future<void>.delayed(const Duration(milliseconds: 10));
+    return online;
   }
 }
 
-class _ConnectionFailure implements Exception {
-  const _ConnectionFailure();
+class _BrokenThenOkayCatalog implements CatalogRepository {
+  int calls = 0;
+
+  @override
+  Future<CatalogLoadResult> loadCatalog() async {
+    calls++;
+    await Future<void>.delayed(const Duration(milliseconds: 10));
+    if (calls == 1) throw StateError('server dan salinan cadangan rusak');
+    return CatalogLoadResult(
+      snapshot: fixtureSnapshot(),
+      source: CatalogSource.server,
+    );
+  }
+
+  @override
+  Future<bool> checkServer() async => calls > 1;
 }
 
 void main() {
   setUpAll(loadFonts);
 
-  testWidgets(
-    'gagal koneksi membuka Blocked tanpa fallback, lalu bisa coba lagi',
-    (t) async {
-      final repository = _FlakyCatalog();
-      final r = await AppRobot.start(t, catalog: repository);
-      expect(repository.calls, 1);
-      expect(find.text(r.l.blockedTitle), findsOneWidget);
-      expect(find.text(r.l.retry), findsOneWidget);
-      expect(find.text(r.l.startCreating), findsNothing);
+  testWidgets('server mati memakai cadangan, spanduk tampil, lalu pulih', (
+    t,
+  ) async {
+    final repository = _SwitchableCatalog();
+    final r = await AppRobot.start(t, catalog: repository);
+    expect(repository.loadCalls, 1);
+    expect(find.text(r.l.blockedTitle), findsNothing);
+    expect(find.text(r.l.serverProblemBanner), findsOneWidget);
+    expect(find.text(r.l.serverProblemRetry), findsOneWidget);
+    expect(find.text(r.l.startCreating), findsWidgets);
+    expect(
+      r.container.read(catalogProvider).requireValue.status,
+      ServerStatus.problematic,
+    );
 
-      await r.tap(r.l.retry);
-      expect(repository.calls, 2);
-      expect(find.text(r.l.blockedTitle), findsNothing);
-      expect(find.text(r.l.startCreating), findsWidgets);
-    },
-  );
+    repository.online = true;
+    await r.tap(r.l.serverProblemRetry);
+    expect(repository.loadCalls, 2);
+    expect(find.text(r.l.serverProblemBanner), findsNothing);
+    expect(find.text(r.l.serverProblemRetry), findsNothing);
+    expect(find.text(r.l.startCreating), findsWidgets);
+    expect(
+      r.container.read(catalogProvider).requireValue.status,
+      ServerStatus.online,
+    );
+  });
+
+  testWidgets('Blocked hanya saat server dan cadangan sama-sama gagal', (
+    t,
+  ) async {
+    final repository = _BrokenThenOkayCatalog();
+    final r = await AppRobot.start(t, catalog: repository);
+    expect(repository.calls, 1);
+    expect(find.text(r.l.blockedTitle), findsOneWidget);
+    expect(find.text(r.l.retry), findsOneWidget);
+    expect(find.text(r.l.startCreating), findsNothing);
+    expect(find.text(r.l.serverProblemBanner), findsNothing);
+
+    await r.tap(r.l.retry);
+    expect(repository.calls, 2);
+    expect(find.text(r.l.blockedTitle), findsNothing);
+    expect(find.text(r.l.startCreating), findsWidgets);
+  });
 
   testWidgets('produk arsip hilang dari katalog, desain lama tetap terbuka', (
     t,

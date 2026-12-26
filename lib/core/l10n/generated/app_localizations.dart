@@ -254,6 +254,24 @@ abstract class AppLocalizations {
   /// **'Muat ulang'**
   String get retry;
 
+  /// No description provided for @serverProblemBanner.
+  ///
+  /// In id, this message translates to:
+  /// **'Server sedang ada masalah. Data yang tampil adalah data contoh dan harga bisa berbeda.'**
+  String get serverProblemBanner;
+
+  /// No description provided for @serverProblemRetry.
+  ///
+  /// In id, this message translates to:
+  /// **'Coba lagi'**
+  String get serverProblemRetry;
+
+  /// No description provided for @serverUnavailableMessage.
+  ///
+  /// In id, this message translates to:
+  /// **'Server sedang ada masalah. Coba lagi nanti.'**
+  String get serverUnavailableMessage;
+
   /// No description provided for @heroWindow.
   ///
   /// In id, this message translates to:
