@@ -13,6 +13,7 @@ import '../../state/session_state.dart';
 import '../../state/settings_state.dart';
 import '../../state/toast_state.dart';
 import '../../widgets/backdrops.dart';
+import '../../widgets/brand_links.dart';
 import '../../widgets/choices.dart';
 import '../../widgets/context_ext.dart';
 import '../../widgets/gradient_text.dart';
@@ -94,6 +95,10 @@ class ProfileScreen extends ConsumerWidget {
               ],
             ],
           ),
+          const SizedBox(height: 24),
+          QuestionTile(question: l10n.aboutTitle, answer: l10n.aboutBody),
+          const SizedBox(height: 16),
+          const BrandLinks(),
         ],
       ),
     );

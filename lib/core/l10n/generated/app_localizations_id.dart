@@ -640,11 +640,11 @@ class AppLocalizationsId extends AppLocalizations {
       'Bukan. Harga adalah simulasi untuk membandingkan desain. Kamu tidak bisa membeli charm di sini.';
 
   @override
-  String get help3Q => 'Kenapa tidak ada tampilan 3D?';
+  String get help3Q => 'Kenapa gambarnya berupa ilustrasi?';
 
   @override
   String get help3A =>
-      'Versi ponsel memakai gambar 2D supaya ringan. Bentuk dan ukuran gambarnya ilustrasi.';
+      'Versi ponsel memakai gambar 2D supaya ringan. Bentuk dan ukurannya bisa berbeda dari barang asli.';
 
   @override
   String get help4Q => 'Bagaimana kalau lupa kata sandi?';
@@ -652,4 +652,103 @@ class AppLocalizationsId extends AppLocalizations {
   @override
   String get help4A =>
       'Ini akun demo, jadi kata sandi tidak diperiksa. Masuk dengan email yang sama dan kata sandi apa saja, minimal 8 karakter.';
+
+  @override
+  String get savedDesignsTitle => 'Desain Tersimpan';
+
+  @override
+  String get roleConnector => 'Ring Sambung';
+
+  @override
+  String get starter => 'Starter';
+
+  @override
+  String charmSlots(int n) {
+    return '$n slot charm';
+  }
+
+  @override
+  String cardColors(int n, String color) {
+    return '$n warna, warna awal $color';
+  }
+
+  @override
+  String get rolesTitle => 'Empat peran untuk racikanmu';
+
+  @override
+  String get roleBaseBody => 'Pengait utama, pusat orbit';
+
+  @override
+  String get roleConnectorBody =>
+      'Penghubung base dan rantai, terpasang otomatis';
+
+  @override
+  String roleChainBody(String slots) {
+    return 'Jalur gantung dengan $slots slot';
+  }
+
+  @override
+  String roleCharmBody(String color) {
+    return 'Aksen personal berwarna $color';
+  }
+
+  @override
+  String orLast(String items, String last) {
+    return '$items, atau $last';
+  }
+
+  @override
+  String get availableColors => 'Warna tersedia';
+
+  @override
+  String get viewInCatalog => 'Lihat di katalog';
+
+  @override
+  String get pricesTitle => 'Rincian harga referensi';
+
+  @override
+  String get starterDesign => 'Racikan Starter';
+
+  @override
+  String slotsFilled(int used, int capacity) {
+    return '$used dari $capacity slot terisi';
+  }
+
+  @override
+  String get priceNote =>
+      'Harga simulasi referensi, bukan checkout atau penawaran komersial final.';
+
+  @override
+  String connectorColor(String color) {
+    return 'Ring Sambung: $color';
+  }
+
+  @override
+  String get change => 'Ubah';
+
+  @override
+  String get slogan => 'Rancang orbitmu, wujudkan gayamu.';
+
+  @override
+  String get aboutTitle => 'Tentang ORBIÉ';
+
+  @override
+  String get aboutBody =>
+      'ORBIÉ adalah merek aksesori bag charm modular. Kamu merakit sendiri base, rantai, dan charm. Harga dan gambar di aplikasi ini adalah referensi digital.';
+
+  @override
+  String brandInstagram(String handle) {
+    return 'Instagram $handle';
+  }
+
+  @override
+  String copyValue(String value) {
+    return 'Salin $value';
+  }
+
+  @override
+  String get copied => 'Disalin';
+
+  @override
+  String get copyright => '© 2026 ORBIÉ';
 }

@@ -140,6 +140,40 @@ class FilterChipPill extends StatelessWidget {
   }
 }
 
+/// Keterangan kecil berbentuk pil. Bukan tombol.
+class InfoChip extends StatelessWidget {
+  const InfoChip(this.label, {super.key, this.color, this.accent = false});
+
+  final String label;
+
+  /// Titik warna di depan keterangan.
+  final ColorVariant? color;
+
+  /// Pastel, untuk penanda Starter.
+  final bool accent;
+
+  @override
+  Widget build(BuildContext context) => Container(
+    padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 3),
+    decoration: ShapeDecoration(
+      gradient: accent ? OrbieGradients.badge : OrbieGradients.chip,
+      shape: StadiumBorder(
+        side: BorderSide(
+          color: accent ? OrbieColors.lilac : OrbieColors.cardLine,
+        ),
+      ),
+    ),
+    child: Row(
+      mainAxisSize: MainAxisSize.min,
+      spacing: 6,
+      children: [
+        if (color != null) ColorDot(color: color!, size: 14),
+        Flexible(child: Text(label, style: context.text.labelSmall)),
+      ],
+    ),
+  );
+}
+
 class ColorDot extends StatelessWidget {
   const ColorDot({super.key, required this.color, this.size = 20});
 

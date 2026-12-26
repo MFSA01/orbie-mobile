@@ -18,17 +18,20 @@ BoxDecoration orbieCardDecoration({
   border: Border.all(color: line, width: width),
 );
 
-/// Pertanyaan yang bisa dibuka. Berbingkai di Beranda, polos di lembar Bantuan.
+/// Judul yang bisa dibuka. Berbingkai di Beranda, polos di lembar Bantuan.
+/// Isinya teks [answer], atau [child] untuk isi lain.
 class QuestionTile extends StatefulWidget {
   const QuestionTile({
     super.key,
     required this.question,
-    required this.answer,
+    this.answer = '',
+    this.child,
     this.framed = true,
   });
 
   final String question;
   final String answer;
+  final Widget? child;
   final bool framed;
 
   @override
@@ -75,10 +78,14 @@ class _QuestionTileState extends State<QuestionTile> {
         if (_open)
           Padding(
             padding: EdgeInsets.fromLTRB(side, 0, side, 16),
-            child: Text(
-              widget.answer,
-              style: framed ? context.text.bodyMedium : context.text.bodyLarge,
-            ),
+            child:
+                widget.child ??
+                Text(
+                  widget.answer,
+                  style: framed
+                      ? context.text.bodyMedium
+                      : context.text.bodyLarge,
+                ),
           ),
       ],
     );

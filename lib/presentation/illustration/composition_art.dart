@@ -81,6 +81,7 @@ class _Part {
   final CatalogProduct product;
 
   /// Area sentuh di koordinat gambar.
+  /// Untuk base, rantai, dan ring, dirapikan lagi oleh [_Layout.touches].
   final Rect touch;
   final void Function(Canvas canvas, Color color, bool selected) paint;
 
@@ -214,11 +215,47 @@ class _Layout {
     );
   }
 
+  /// Area sentuh ring sambung minimal, dalam piksel layar.
+  static const _minTouch = 44.0;
+
+  /// Area sentuh tiap bagian pada [scale], seurut [parts]. Ring yang kecil
+  /// dibesarkan, lalu base dan rantai dirapatkan supaya tidak saling menutupi.
+  List<Rect> touches(double scale) {
+    final [base, chain, ring, ...charms] = [for (final p in parts) p.touch];
+    final min = _minTouch / scale;
+    final size = ring.width > min ? ring.width : min;
+    // Bila ruangnya sempit, ring bergeser ke arah rantai agar base tetap
+    // setinggi area minimal.
+    var top = ring.center.dy - size / 2;
+    if (top < viewBox.top + min) top = viewBox.top + min;
+    if (top > ring.top + 10) top = ring.top + 10;
+    final area = Rect.fromLTWH(ring.center.dx - size / 2, top, size, size);
+    final baseBottom = base.bottom < area.top ? base.bottom : area.top;
+    final baseTop = baseBottom - min < base.top ? baseBottom - min : base.top;
+    return [
+      Rect.fromLTRB(
+        base.left,
+        baseTop < viewBox.top ? viewBox.top : baseTop,
+        base.right,
+        baseBottom,
+      ),
+      Rect.fromLTRB(
+        chain.left,
+        chain.top > area.bottom ? chain.top : area.bottom,
+        chain.right,
+        chain.bottom,
+      ),
+      area,
+      ...charms,
+    ];
+  }
+
   String? hitTest(Offset position, Size size) {
     final (scale, shift) = fit(size);
     final p = (position - shift) / scale;
-    for (final part in parts.reversed) {
-      if (part.touch.contains(p)) return part.instance.id;
+    final areas = touches(scale);
+    for (var i = parts.length - 1; i >= 0; i--) {
+      if (areas[i].contains(p)) return parts[i].instance.id;
     }
     return null;
   }
@@ -256,14 +293,15 @@ class _CompositionPainter extends CustomPainter {
     if (select == null) return null;
     return (size) {
       final (scale, shift) = layout.fit(size);
+      final areas = layout.touches(scale);
       return [
-        for (final part in layout.parts)
+        for (final (i, part) in layout.parts.indexed)
           CustomPainterSemantics(
             rect: Rect.fromLTWH(
-              part.touch.left * scale + shift.dx,
-              part.touch.top * scale + shift.dy,
-              part.touch.width * scale,
-              part.touch.height * scale,
+              areas[i].left * scale + shift.dx,
+              areas[i].top * scale + shift.dy,
+              areas[i].width * scale,
+              areas[i].height * scale,
             ),
             properties: SemanticsProperties(
               button: true,

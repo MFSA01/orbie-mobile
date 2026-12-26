@@ -1217,13 +1217,13 @@ abstract class AppLocalizations {
   /// No description provided for @help3Q.
   ///
   /// In id, this message translates to:
-  /// **'Kenapa tidak ada tampilan 3D?'**
+  /// **'Kenapa gambarnya berupa ilustrasi?'**
   String get help3Q;
 
   /// No description provided for @help3A.
   ///
   /// In id, this message translates to:
-  /// **'Versi ponsel memakai gambar 2D supaya ringan. Bentuk dan ukuran gambarnya ilustrasi.'**
+  /// **'Versi ponsel memakai gambar 2D supaya ringan. Bentuk dan ukurannya bisa berbeda dari barang asli.'**
   String get help3A;
 
   /// No description provided for @help4Q.
@@ -1237,6 +1237,162 @@ abstract class AppLocalizations {
   /// In id, this message translates to:
   /// **'Ini akun demo, jadi kata sandi tidak diperiksa. Masuk dengan email yang sama dan kata sandi apa saja, minimal 8 karakter.'**
   String get help4A;
+
+  /// No description provided for @savedDesignsTitle.
+  ///
+  /// In id, this message translates to:
+  /// **'Desain Tersimpan'**
+  String get savedDesignsTitle;
+
+  /// No description provided for @roleConnector.
+  ///
+  /// In id, this message translates to:
+  /// **'Ring Sambung'**
+  String get roleConnector;
+
+  /// No description provided for @starter.
+  ///
+  /// In id, this message translates to:
+  /// **'Starter'**
+  String get starter;
+
+  /// No description provided for @charmSlots.
+  ///
+  /// In id, this message translates to:
+  /// **'{n} slot charm'**
+  String charmSlots(int n);
+
+  /// No description provided for @cardColors.
+  ///
+  /// In id, this message translates to:
+  /// **'{n} warna, warna awal {color}'**
+  String cardColors(int n, String color);
+
+  /// No description provided for @rolesTitle.
+  ///
+  /// In id, this message translates to:
+  /// **'Empat peran untuk racikanmu'**
+  String get rolesTitle;
+
+  /// No description provided for @roleBaseBody.
+  ///
+  /// In id, this message translates to:
+  /// **'Pengait utama, pusat orbit'**
+  String get roleBaseBody;
+
+  /// No description provided for @roleConnectorBody.
+  ///
+  /// In id, this message translates to:
+  /// **'Penghubung base dan rantai, terpasang otomatis'**
+  String get roleConnectorBody;
+
+  /// No description provided for @roleChainBody.
+  ///
+  /// In id, this message translates to:
+  /// **'Jalur gantung dengan {slots} slot'**
+  String roleChainBody(String slots);
+
+  /// No description provided for @roleCharmBody.
+  ///
+  /// In id, this message translates to:
+  /// **'Aksen personal berwarna {color}'**
+  String roleCharmBody(String color);
+
+  /// No description provided for @orLast.
+  ///
+  /// In id, this message translates to:
+  /// **'{items}, atau {last}'**
+  String orLast(String items, String last);
+
+  /// No description provided for @availableColors.
+  ///
+  /// In id, this message translates to:
+  /// **'Warna tersedia'**
+  String get availableColors;
+
+  /// No description provided for @viewInCatalog.
+  ///
+  /// In id, this message translates to:
+  /// **'Lihat di katalog'**
+  String get viewInCatalog;
+
+  /// No description provided for @pricesTitle.
+  ///
+  /// In id, this message translates to:
+  /// **'Rincian harga referensi'**
+  String get pricesTitle;
+
+  /// No description provided for @starterDesign.
+  ///
+  /// In id, this message translates to:
+  /// **'Racikan Starter'**
+  String get starterDesign;
+
+  /// No description provided for @slotsFilled.
+  ///
+  /// In id, this message translates to:
+  /// **'{used} dari {capacity} slot terisi'**
+  String slotsFilled(int used, int capacity);
+
+  /// No description provided for @priceNote.
+  ///
+  /// In id, this message translates to:
+  /// **'Harga simulasi referensi, bukan checkout atau penawaran komersial final.'**
+  String get priceNote;
+
+  /// No description provided for @connectorColor.
+  ///
+  /// In id, this message translates to:
+  /// **'Ring Sambung: {color}'**
+  String connectorColor(String color);
+
+  /// No description provided for @change.
+  ///
+  /// In id, this message translates to:
+  /// **'Ubah'**
+  String get change;
+
+  /// No description provided for @slogan.
+  ///
+  /// In id, this message translates to:
+  /// **'Rancang orbitmu, wujudkan gayamu.'**
+  String get slogan;
+
+  /// No description provided for @aboutTitle.
+  ///
+  /// In id, this message translates to:
+  /// **'Tentang ORBIÉ'**
+  String get aboutTitle;
+
+  /// No description provided for @aboutBody.
+  ///
+  /// In id, this message translates to:
+  /// **'ORBIÉ adalah merek aksesori bag charm modular. Kamu merakit sendiri base, rantai, dan charm. Harga dan gambar di aplikasi ini adalah referensi digital.'**
+  String get aboutBody;
+
+  /// No description provided for @brandInstagram.
+  ///
+  /// In id, this message translates to:
+  /// **'Instagram {handle}'**
+  String brandInstagram(String handle);
+
+  /// No description provided for @copyValue.
+  ///
+  /// In id, this message translates to:
+  /// **'Salin {value}'**
+  String copyValue(String value);
+
+  /// No description provided for @copied.
+  ///
+  /// In id, this message translates to:
+  /// **'Disalin'**
+  String get copied;
+
+  /// No description provided for @copyright.
+  ///
+  /// In id, this message translates to:
+  /// **'© 2026 ORBIÉ'**
+  String get copyright;
 }
 
 class _AppLocalizationsDelegate

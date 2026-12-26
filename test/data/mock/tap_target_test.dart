@@ -17,7 +17,7 @@ void main() {
       final handle = t.ensureSemantics();
       final r = await AppRobot.start(
         t,
-        size: const Size(390, 2800),
+        size: const Size(390, 5200),
         loggedIn: loggedIn,
         saved: saved,
       );
@@ -41,6 +41,10 @@ void main() {
   check('racik base', (r) async {
     await r.push('/racik');
     await r.tap(r.l.roleBase);
+  });
+  check('racik ring', (r) async {
+    await r.push('/racik');
+    await r.tap(r.l.change);
   });
   check('racik charm', (r) async {
     await r.addCharms(2);

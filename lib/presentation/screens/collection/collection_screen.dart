@@ -39,7 +39,7 @@ class CollectionScreen extends ConsumerWidget {
     final designs = ref.watch(savedDesignsProvider);
     final records = designs.value;
     final showcases = ref.watch(catalogContextProvider).showcases;
-    final title = GradientText(l10n.navCollection, style: orbiePageTitle);
+    final title = GradientText(l10n.savedDesignsTitle, style: orbiePageTitle);
 
     final List<Widget> content;
     if (records == null && designs.isLoading) {

@@ -22,7 +22,8 @@ extension RoleLabel on ProductRole {
   String labelIn(AppLocalizations l10n) => switch (this) {
     ProductRole.chain => l10n.roleChain,
     ProductRole.charm => l10n.roleCharm,
-    _ => l10n.roleBase,
+    ProductRole.connector => l10n.roleConnector,
+    ProductRole.base => l10n.roleBase,
   };
 }
 

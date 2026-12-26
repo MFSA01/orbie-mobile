@@ -1,8 +1,12 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:orbie_mobile/data/mock/mock_catalog_data.dart';
+import 'package:orbie_mobile/domain/entities/catalog_product.dart';
 import 'package:orbie_mobile/domain/entities/catalog_snapshot.dart';
 import 'package:orbie_mobile/domain/repositories/catalog_repository.dart';
+import 'package:orbie_mobile/presentation/screens/home/roles_section.dart';
+import 'package:orbie_mobile/presentation/widgets/brand_links.dart';
+import 'package:orbie_mobile/presentation/widgets/context_ext.dart';
 import 'package:orbie_mobile/presentation/widgets/orbie_card.dart';
 
 import 'harness.dart';
@@ -42,6 +46,20 @@ final _scenes = <_Scene>[
     await r.tester.ensureVisible(find.text(r.l.ctaTitle));
     await r.settle();
   }),
+  for (final role in ProductRole.values)
+    _s('beranda-peran-${role.name}', (r) async {
+      await r.tapOn(find.text(role.labelIn(r.l)).first);
+      await r.tester.ensureVisible(find.byType(RolesSection));
+      await r.settle();
+    }),
+  _s('beranda-harga', (r) async {
+    await r.tester.ensureVisible(find.text(r.l.starterDesign));
+    await r.settle();
+  }),
+  _s('beranda-penutup', (r) async {
+    await r.tester.ensureVisible(find.text(r.l.copyright));
+    await r.settle();
+  }),
   _s('katalog', (r) => r.go('/katalog')),
   _s('katalog-ring', (r) async {
     await r.go('/katalog');
@@ -63,6 +81,10 @@ final _scenes = <_Scene>[
   _s('racik-base', (r) async {
     await r.push('/racik');
     await r.tap(r.l.roleBase);
+  }),
+  _s('racik-ring', (r) async {
+    await r.push('/racik');
+    await r.tap(r.l.change);
   }),
   _s('racik-charm-kosong', (r) async {
     await r.push('/racik');
@@ -182,6 +204,12 @@ final _scenes = <_Scene>[
   _s('masuk-sudah', (r) => r.go('/masuk')),
   _s('profil', (r) => r.go('/profil')),
   _s('profil-tamu', loggedIn: false, (r) => r.go('/profil')),
+  _s('profil-tentang', (r) async {
+    await r.go('/profil');
+    await r.tap(r.l.aboutTitle);
+    await r.tester.ensureVisible(find.byType(BrandLinks));
+    await r.settle();
+  }),
   _s('profil-ubah', (r) async {
     await r.go('/profil');
     await r.tap(r.l.editProfile);

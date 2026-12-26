@@ -365,8 +365,106 @@
   "help1A": "Di perangkat yang kamu pakai sekarang. Desain tidak muncul di ponsel lain, dan hilang kalau data aplikasi dihapus.",
   "help2Q": "Apakah harganya harga asli?",
   "help2A": "Bukan. Harga adalah simulasi untuk membandingkan desain. Kamu tidak bisa membeli charm di sini.",
-  "help3Q": "Kenapa tidak ada tampilan 3D?",
-  "help3A": "Versi ponsel memakai gambar 2D supaya ringan. Bentuk dan ukuran gambarnya ilustrasi.",
+  "help3Q": "Kenapa gambarnya berupa ilustrasi?",
+  "help3A": "Versi ponsel memakai gambar 2D supaya ringan. Bentuk dan ukurannya bisa berbeda dari barang asli.",
   "help4Q": "Bagaimana kalau lupa kata sandi?",
-  "help4A": "Ini akun demo, jadi kata sandi tidak diperiksa. Masuk dengan email yang sama dan kata sandi apa saja, minimal 8 karakter."
+  "help4A": "Ini akun demo, jadi kata sandi tidak diperiksa. Masuk dengan email yang sama dan kata sandi apa saja, minimal 8 karakter.",
+  "savedDesignsTitle": "Desain Tersimpan",
+  "roleConnector": "Ring Sambung",
+  "starter": "Starter",
+  "charmSlots": "{n} slot charm",
+  "@charmSlots": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
+  "cardColors": "{n} warna, warna awal {color}",
+  "@cardColors": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      },
+      "color": {
+        "type": "String"
+      }
+    }
+  },
+  "rolesTitle": "Empat peran untuk racikanmu",
+  "roleBaseBody": "Pengait utama, pusat orbit",
+  "roleConnectorBody": "Penghubung base dan rantai, terpasang otomatis",
+  "roleChainBody": "Jalur gantung dengan {slots} slot",
+  "@roleChainBody": {
+    "placeholders": {
+      "slots": {
+        "type": "String"
+      }
+    }
+  },
+  "roleCharmBody": "Aksen personal berwarna {color}",
+  "@roleCharmBody": {
+    "placeholders": {
+      "color": {
+        "type": "String"
+      }
+    }
+  },
+  "orLast": "{items}, atau {last}",
+  "@orLast": {
+    "placeholders": {
+      "items": {
+        "type": "String"
+      },
+      "last": {
+        "type": "String"
+      }
+    }
+  },
+  "availableColors": "Warna tersedia",
+  "viewInCatalog": "Lihat di katalog",
+  "pricesTitle": "Rincian harga referensi",
+  "starterDesign": "Racikan Starter",
+  "slotsFilled": "{used} dari {capacity} slot terisi",
+  "@slotsFilled": {
+    "placeholders": {
+      "used": {
+        "type": "int"
+      },
+      "capacity": {
+        "type": "int"
+      }
+    }
+  },
+  "priceNote": "Harga simulasi referensi, bukan checkout atau penawaran komersial final.",
+  "connectorColor": "Ring Sambung: {color}",
+  "@connectorColor": {
+    "placeholders": {
+      "color": {
+        "type": "String"
+      }
+    }
+  },
+  "change": "Ubah",
+  "slogan": "Rancang orbitmu, wujudkan gayamu.",
+  "aboutTitle": "Tentang ORBIÉ",
+  "aboutBody": "ORBIÉ adalah merek aksesori bag charm modular. Kamu merakit sendiri base, rantai, dan charm. Harga dan gambar di aplikasi ini adalah referensi digital.",
+  "brandInstagram": "Instagram {handle}",
+  "@brandInstagram": {
+    "placeholders": {
+      "handle": {
+        "type": "String"
+      }
+    }
+  },
+  "copyValue": "Salin {value}",
+  "@copyValue": {
+    "placeholders": {
+      "value": {
+        "type": "String"
+      }
+    }
+  },
+  "copied": "Disalin",
+  "copyright": "© 2026 ORBIÉ"
 }

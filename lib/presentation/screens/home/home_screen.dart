@@ -11,8 +11,12 @@ import '../../widgets/orbie_card.dart';
 import '../../widgets/orbie_header.dart';
 import '../../widgets/page_frame.dart';
 import '../../widgets/product_card.dart';
+import '../../widgets/reference_notice.dart';
+import 'home_closing.dart';
 import 'home_cta.dart';
 import 'home_hero.dart';
+import 'price_section.dart';
+import 'roles_section.dart';
 import 'step_card.dart';
 
 class HomeScreen extends ConsumerWidget {
@@ -60,8 +64,12 @@ class HomeScreen extends ConsumerWidget {
         padding: const EdgeInsets.fromLTRB(0, 8, 0, 40),
         children: [
           const _Side(child: HomeHero()),
+          const _Side(top: 20, child: ReferenceNotice()),
           gap,
           MarqueeRibbon(words: [l10n.ribbon1, l10n.ribbon2, l10n.ribbon3]),
+          gap,
+          _Side(child: _SectionTitle(l10n.rolesTitle)),
+          const _Side(top: 16, child: RolesSection()),
           gap,
           _Side(child: _SectionTitle(l10n.howTitle)),
           for (final (i, s) in steps.indexed)
@@ -83,21 +91,26 @@ class HomeScreen extends ConsumerWidget {
             // Bayangan kartu tidak boleh terpotong tepi daftar.
             clipBehavior: Clip.none,
             padding: const EdgeInsets.symmetric(horizontal: 20),
-            child: Row(
-              crossAxisAlignment: CrossAxisAlignment.start,
-              spacing: 12,
-              children: [
-                for (final p in catalog.cards.where((p) => p.featured))
-                  SizedBox(
-                    width: 156,
-                    child: ProductCard(
-                      product: p,
-                      onTap: () => context.go('/katalog/${p.id}'),
+            child: IntrinsicHeight(
+              child: Row(
+                crossAxisAlignment: CrossAxisAlignment.stretch,
+                spacing: 12,
+                children: [
+                  for (final p in catalog.cards.where((p) => p.featured))
+                    SizedBox(
+                      width: 156,
+                      child: ProductCard(
+                        product: p,
+                        onTap: () => context.go('/katalog/${p.id}'),
+                      ),
                     ),
-                  ),
-              ],
+                ],
+              ),
             ),
           ),
+          gap,
+          _Side(child: _SectionTitle(l10n.pricesTitle)),
+          const _Side(top: 16, child: PriceSection()),
           gap,
           _Side(child: _SectionTitle(l10n.faqTitle)),
           for (final (i, q) in questions.indexed)
@@ -107,6 +120,8 @@ class HomeScreen extends ConsumerWidget {
             ),
           gap,
           const _Side(child: HomeCta()),
+          gap,
+          const _Side(child: HomeClosing()),
         ],
       ),
     );

@@ -18,7 +18,7 @@ import '../../widgets/gloss.dart';
 import '../../widgets/orbie_button.dart';
 import '../../widgets/tappable.dart';
 
-/// Panel bawah Racik: tab, kartu komponen, lalu inspector.
+/// Panel bawah Racik: ring sambung, tab, kartu komponen, lalu inspector.
 class ComponentPanel extends ConsumerWidget {
   const ComponentPanel({super.key});
 
@@ -40,6 +40,11 @@ class ComponentPanel extends ConsumerWidget {
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.stretch,
         children: [
+          const Padding(
+            padding: EdgeInsets.symmetric(horizontal: 20),
+            child: _ConnectorRow(),
+          ),
+          const SizedBox(height: 8),
           Padding(
             padding: const EdgeInsets.symmetric(horizontal: 20),
             child: Semantics(
@@ -74,6 +79,67 @@ class ComponentPanel extends ConsumerWidget {
             child: const _Inspector(),
           ),
         ],
+      ),
+    );
+  }
+}
+
+/// Ring sambung selalu terpasang, jadi hanya warnanya yang bisa diubah.
+class _ConnectorRow extends ConsumerWidget {
+  const _ConnectorRow();
+
+  @override
+  Widget build(BuildContext context, WidgetRef ref) {
+    final l10n = context.l10n;
+    final state = ref.watch(composerProvider);
+    final part = state.composition.connector;
+    final color = ref
+        .watch(catalogContextProvider)
+        .rules
+        .product(part.productId)!
+        .colorOrDefault(part.colorId);
+    final selected =
+        state.selectedProductId == null && state.selectedInstanceId == part.id;
+    return Tappable(
+      onTap: () => ref.read(composerProvider.notifier).selectInstance(part.id),
+      selected: selected,
+      radius: 14,
+      builder: (context, pressed) => Container(
+        constraints: const BoxConstraints(minHeight: 44),
+        // Garis terpilih lebih tebal 1, jadi padding dikurangi 1.
+        padding:
+            const EdgeInsets.symmetric(horizontal: 12, vertical: 5) -
+            EdgeInsets.all(selected ? 1 : 0),
+        decoration: BoxDecoration(
+          color: selected
+              ? OrbieColors.pinkTint
+              : pressed
+              ? OrbieColors.mist
+              : OrbieColors.frost,
+          borderRadius: BorderRadius.circular(14),
+          border: Border.all(
+            color: selected ? OrbieColors.pink : OrbieColors.cardLine,
+            width: selected ? 2 : 1,
+          ),
+        ),
+        child: Row(
+          spacing: 10,
+          children: [
+            ColorDot(color: color),
+            Expanded(
+              child: Text(
+                l10n.connectorColor(color.label.of(context.lang)),
+                style: context.text.labelMedium,
+              ),
+            ),
+            Text(
+              l10n.change,
+              style: context.text.labelMedium!.copyWith(
+                color: OrbieColors.blueDeep,
+              ),
+            ),
+          ],
+        ),
       ),
     );
   }

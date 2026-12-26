@@ -2,17 +2,17 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 
-import '../../../core/theme/orbie_colors.dart';
-import '../../../core/theme/orbie_gradients.dart';
+import '../../../core/theme/orbie_theme.dart';
 import '../../../domain/entities/catalog_product.dart';
-import '../../illustration/orbie_icons.dart';
 import '../../state/catalog_state.dart';
+import '../../state/catalog_view_state.dart';
 import '../../widgets/choices.dart';
 import '../../widgets/context_ext.dart';
 import '../../widgets/gradient_text.dart';
 import '../../widgets/orbie_header.dart';
 import '../../widgets/page_frame.dart';
 import '../../widgets/product_card.dart';
+import '../../widgets/reference_notice.dart';
 import 'jump_ring_card.dart';
 
 class CatalogScreen extends ConsumerStatefulWidget {
@@ -23,16 +23,34 @@ class CatalogScreen extends ConsumerStatefulWidget {
 }
 
 class _CatalogScreenState extends ConsumerState<CatalogScreen> {
-  ProductRole? _filter;
+  final _filtersKey = GlobalKey();
+  final _ringKey = GlobalKey();
+
+  void _scrollTo(CatalogTarget target) {
+    if (!mounted || ref.read(catalogViewProvider).target != target) return;
+    ref.read(catalogViewProvider.notifier).targetReached();
+    final key = target == CatalogTarget.jumpRing ? _ringKey : _filtersKey;
+    final goal = key.currentContext;
+    if (goal == null) return;
+    Scrollable.ensureVisible(
+      goal,
+      duration: OrbieMotion.of(context, OrbieMotion.rise),
+      curve: OrbieMotion.curve,
+    );
+  }
 
   @override
   Widget build(BuildContext context) {
     final l10n = context.l10n;
     final catalog = ref.watch(catalogContextProvider);
+    final CatalogView(:filter, :target) = ref.watch(catalogViewProvider);
+    if (target != null) {
+      WidgetsBinding.instance.addPostFrameCallback((_) => _scrollTo(target));
+    }
     final all = catalog.cards;
     final shown = [
       for (final p in all)
-        if (_filter == null || p.role == _filter) p,
+        if (filter == null || p.role == filter) p,
     ];
     const filters = [
       null,
@@ -48,73 +66,52 @@ class _CatalogScreenState extends ConsumerState<CatalogScreen> {
           const SizedBox(height: 4),
           Text(l10n.catalogBody(all.length), style: context.text.bodyLarge),
           const SizedBox(height: 20),
-          const _Notice(),
+          const ReferenceNotice(),
           const SizedBox(height: 20),
           Wrap(
+            key: _filtersKey,
             spacing: 8,
             runSpacing: 8,
             children: [
               for (final f in filters)
                 FilterChipPill(
                   label: f?.labelIn(l10n) ?? l10n.filterAll,
-                  selected: f == _filter,
-                  onTap: () => setState(() => _filter = f),
+                  selected: f == filter,
+                  onTap: () =>
+                      ref.read(catalogViewProvider.notifier).setFilter(f),
                 ),
             ],
           ),
           const SizedBox(height: 20),
           for (var i = 0; i < shown.length; i += 2) ...[
             if (i > 0) const SizedBox(height: 12),
-            Row(
-              crossAxisAlignment: CrossAxisAlignment.start,
-              spacing: 12,
-              children: [
-                for (var j = i; j < i + 2; j++)
-                  Expanded(
-                    child: j < shown.length
-                        ? ProductCard(
-                            product: shown[j],
-                            onTap: () => context.go('/katalog/${shown[j].id}'),
-                          )
-                        : const SizedBox.shrink(),
-                  ),
-              ],
+            IntrinsicHeight(
+              child: Row(
+                crossAxisAlignment: CrossAxisAlignment.stretch,
+                spacing: 12,
+                children: [
+                  for (var j = i; j < i + 2; j++)
+                    Expanded(
+                      child: j < shown.length
+                          ? ProductCard(
+                              product: shown[j],
+                              onTap: () =>
+                                  context.go('/katalog/${shown[j].id}'),
+                            )
+                          : const SizedBox.shrink(),
+                    ),
+                ],
+              ),
             ),
           ],
-          if (_filter == null)
-            for (final p in catalog.byRole(ProductRole.connector)) ...[
+          if (filter == null)
+            for (final (i, p)
+                in catalog.byRole(ProductRole.connector).indexed) ...[
               const SizedBox(height: 20),
-              JumpRingCard(product: p),
+              JumpRingCard(key: i == 0 ? _ringKey : null, product: p),
             ],
         ],
       ),
     );
   }
-}
-
-/// Pengingat bahwa katalog hanya referensi desain.
-class _Notice extends StatelessWidget {
-  const _Notice();
-
-  @override
-  Widget build(BuildContext context) => Container(
-    padding: const EdgeInsets.symmetric(horizontal: 13, vertical: 11),
-    decoration: BoxDecoration(
-      gradient: OrbieGradients.notice,
-      borderRadius: BorderRadius.circular(16),
-      border: Border.all(color: OrbieColors.warningLine),
-    ),
-    child: Row(
-      spacing: 10,
-      children: [
-        const OrbieIcon(OrbieIcons.info, color: OrbieColors.ink),
-        Expanded(
-          child: Text(
-            context.l10n.referenceNotice,
-            style: context.text.bodySmall!.copyWith(color: OrbieColors.ink),
-          ),
-        ),
-      ],
-    ),
-  );
 }

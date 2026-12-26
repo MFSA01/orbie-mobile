@@ -636,11 +636,11 @@ class AppLocalizationsEn extends AppLocalizations {
       'No. Prices are simulated so you can compare designs. You cannot buy charms here.';
 
   @override
-  String get help3Q => 'Why is there no 3D view?';
+  String get help3Q => 'Why are the pictures illustrations?';
 
   @override
   String get help3A =>
-      'The phone version uses 2D pictures to stay light. Shapes and sizes are illustrations.';
+      'The phone version uses 2D pictures to stay light. Shapes and sizes may differ from the real items.';
 
   @override
   String get help4Q => 'What if I forget my password?';
@@ -648,4 +648,109 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String get help4A =>
       'This is a demo account, so the password is not checked. Log in with the same email and any password of at least 8 characters.';
+
+  @override
+  String get savedDesignsTitle => 'Saved designs';
+
+  @override
+  String get roleConnector => 'Jump Ring';
+
+  @override
+  String get starter => 'Starter';
+
+  @override
+  String charmSlots(int n) {
+    return '$n charm slots';
+  }
+
+  @override
+  String cardColors(int n, String color) {
+    String _temp0 = intl.Intl.pluralLogic(
+      n,
+      locale: localeName,
+      other: '$n colors',
+      one: '1 color',
+    );
+    return '$_temp0, default $color';
+  }
+
+  @override
+  String get rolesTitle => 'Four roles in your design';
+
+  @override
+  String get roleBaseBody => 'The main hook, center of the orbit';
+
+  @override
+  String get roleConnectorBody =>
+      'Links the base and the chain, added automatically';
+
+  @override
+  String roleChainBody(String slots) {
+    return 'The hanging line with $slots slots';
+  }
+
+  @override
+  String roleCharmBody(String color) {
+    return 'A personal accent in $color';
+  }
+
+  @override
+  String orLast(String items, String last) {
+    return '$items, or $last';
+  }
+
+  @override
+  String get availableColors => 'Available colors';
+
+  @override
+  String get viewInCatalog => 'View in catalog';
+
+  @override
+  String get pricesTitle => 'Reference price details';
+
+  @override
+  String get starterDesign => 'Starter design';
+
+  @override
+  String slotsFilled(int used, int capacity) {
+    return '$used of $capacity slots filled';
+  }
+
+  @override
+  String get priceNote =>
+      'Simulated reference pricing only, not checkout or a final commercial offer.';
+
+  @override
+  String connectorColor(String color) {
+    return 'Jump Ring: $color';
+  }
+
+  @override
+  String get change => 'Change';
+
+  @override
+  String get slogan => 'Design your orbit, wear your style.';
+
+  @override
+  String get aboutTitle => 'About ORBIÉ';
+
+  @override
+  String get aboutBody =>
+      'ORBIÉ is a modular bag charm accessory brand. You put the base, chain, and charms together yourself. Prices and pictures in this app are digital references.';
+
+  @override
+  String brandInstagram(String handle) {
+    return 'Instagram $handle';
+  }
+
+  @override
+  String copyValue(String value) {
+    return 'Copy $value';
+  }
+
+  @override
+  String get copied => 'Copied';
+
+  @override
+  String get copyright => '© 2026 ORBIÉ';
 }
