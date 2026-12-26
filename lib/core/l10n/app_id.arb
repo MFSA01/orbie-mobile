@@ -1,0 +1,372 @@
+{
+  "@@locale": "id",
+  "navHome": "Beranda",
+  "navCatalog": "Katalog",
+  "navComposer": "Racik",
+  "navCollection": "Koleksi",
+  "navProfile": "Profil",
+  "back": "Kembali",
+  "close": "Tutup",
+  "cancel": "Batal",
+  "undo": "Urungkan",
+  "remove": "Hapus",
+  "logIn": "Masuk",
+  "signUp": "Buat akun",
+  "newDesign": "Racikan baru",
+  "notSaved": "Belum disimpan",
+  "color": "Warna",
+  "designName": "Nama desain",
+  "slotName": "Desain Slot {n}",
+  "@slotName": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
+  "slotLabel": "Slot {n}",
+  "@slotLabel": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
+  "slotUsage": "{used}/{capacity} slot",
+  "@slotUsage": {
+    "placeholders": {
+      "used": {
+        "type": "int"
+      },
+      "capacity": {
+        "type": "int"
+      }
+    }
+  },
+  "priceDisclaimer": "Harga simulasi referensi — bukan checkout atau penawaran komersial final.",
+  "referenceNotice": "Hanya referensi desain digital — bukan checkout, stok nyata, atau klaim kecocokan fisik.",
+  "changeFailed": "Perubahan gagal disimpan. Coba lagi sebentar lagi.",
+  "loading": "Menyiapkan katalog…",
+  "blockedTitle": "Katalog belum bisa dibuka",
+  "blockedBody": "Data katalog tidak lengkap, jadi racikan belum bisa dimulai. Coba muat ulang.",
+  "retry": "Muat ulang",
+  "heroWindow": "orbié bag charm",
+  "heroBadge": "Base, rantai, charm",
+  "stickerMix": "Mix sesukamu",
+  "stickerCute": "Gemas banget",
+  "heroTitle": "Racik charm tasmu sendiri",
+  "heroBody": "Pilih base, rantai, dan charm, lalu ganti warnanya. Total harga simulasi langsung terhitung.",
+  "startCreating": "Racik sekarang",
+  "viewCatalog": "Lihat katalog",
+  "continueDesign": "Lanjutkan racikanmu",
+  "priceNotSaved": "{price}, belum disimpan",
+  "@priceNotSaved": {
+    "placeholders": {
+      "price": {
+        "type": "String"
+      }
+    }
+  },
+  "ribbon1": "Racik sendiri",
+  "ribbon2": "Ganti warnanya",
+  "ribbon3": "Gantung di tasmu",
+  "howTitle": "Cara meracik",
+  "how1Title": "Pilih base",
+  "how1Body": "Base mengait ke tasmu. Ada 3 bentuk.",
+  "how2Title": "Pasang rantai dan charm",
+  "how2Body": "Satu rantai muat 4, 6, atau 8 charm.",
+  "how3Title": "Simpan desainmu",
+  "how3Body": "Kamu bisa menyimpan 5 desain di perangkat ini.",
+  "pickedCharms": "Charm pilihan",
+  "faqTitle": "Pertanyaan umum",
+  "faq1Q": "Apa saya harus daftar dulu?",
+  "faq1A": "Tidak. Kamu bisa meracik, menyimpan desain, dan melihat katalog tanpa akun.",
+  "faq2Q": "Di mana desainku disimpan?",
+  "faq2A": "Di perangkat ini, paling banyak 5 desain. Desain tidak pindah ke ponsel lain, dan hilang kalau kamu menghapus data aplikasi.",
+  "faq3Q": "Apa harganya harga asli?",
+  "faq3A": "Bukan. Harga di sini adalah simulasi, dan kamu belum bisa memesan lewat aplikasi ini.",
+  "faq4Q": "Apa gambarnya sama dengan barang asli?",
+  "faq4A": "Tidak persis. Gambar adalah ilustrasi. Ukuran tiap komponen tertulis di katalog.",
+  "ctaTitle": "Siap racik charm versimu?",
+  "ctaBody": "Mulai dari satu base, lalu gantung charm favoritmu.",
+  "catalogBody": "Ada {n} komponen dan 1 ring sambung. Ketuk satu komponen untuk melihat warna dan ukurannya.",
+  "@catalogBody": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
+  "ringBody": "Menyambungkan base dan rantai. Terpasang otomatis di setiap racikan, jadi kamu cukup memilih warnanya.",
+  "filterAll": "Semua",
+  "roleBase": "Base",
+  "roleChain": "Rantai",
+  "roleCharm": "Charm",
+  "priceEach": "Harga simulasi per buah",
+  "useInDesign": "Pakai di racikan",
+  "addToDesign": "Pasang di racikan",
+  "material": "Bahan",
+  "size": "Ukuran",
+  "holds": "Muat",
+  "holdsCharms": "{n} charm",
+  "@holdsCharms": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
+  "illustrationNote": "Gambar adalah ilustrasi. Bentuk dan warna barang asli bisa berbeda.",
+  "notFoundTitle": "Halaman tidak ditemukan",
+  "notFoundBody": "Alamatnya salah atau halamannya sudah dipindah.",
+  "goHome": "Ke Beranda",
+  "statusClean": "Belum diubah",
+  "statusSaved": "Tersimpan",
+  "startOver": "Ulang dari awal",
+  "startedOver": "Racikan kembali ke awal.",
+  "componentType": "Jenis komponen",
+  "inUse": "Terpasang",
+  "inUseCount": "{n} terpasang",
+  "@inUseCount": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
+  "holdsCount": "Muat {n} charm",
+  "@holdsCount": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
+  "cardSelected": "{name} dipilih. Belum ditambahkan.",
+  "@cardSelected": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "addCharm": "+ Tambah Charm",
+  "swapBase": "Ganti Base",
+  "swapChain": "Ganti Rantai",
+  "charmFixed": "Slot {n}. Hanya ada warna {color}.",
+  "@charmFixed": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      },
+      "color": {
+        "type": "String"
+      }
+    }
+  },
+  "chainEmpty": "Rantaimu masih kosong. Pilih charm favoritmu untuk mulai merakit!",
+  "pickCharm": "Pilih charm untuk dipasang di rantai.",
+  "simulatedPrice": "Harga simulasi",
+  "saveDesign": "Simpan desain",
+  "viewDetails": "Lihat rincian",
+  "activeComposition": "Komposisi Aktif",
+  "total": "Total simulasi",
+  "compositionArt": "Ilustrasi rangkaian charm",
+  "rejectFull": "Tidak ada slot digital kosong. Desain tidak berubah.",
+  "rejectShort": "Rantai target hanya memiliki {capacity} slot digital; {used} charm terpasang. Desain tidak berubah.",
+  "@rejectShort": {
+    "placeholders": {
+      "capacity": {
+        "type": "int"
+      },
+      "used": {
+        "type": "int"
+      }
+    }
+  },
+  "rejectStructural": "Bagian ini selalu terpasang. Kamu bisa mengganti jenis atau warnanya.",
+  "rejectInvalid": "Pilihan ini tidak ada di katalog.",
+  "rejectRestore": "Versi atau identitas desain tidak cocok. Desain saat ini tetap aman.",
+  "designNameHint": "Contoh: Tas kuliah",
+  "designNameTooLong": "Nama desain maksimal {n} huruf.",
+  "@designNameTooLong": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
+  "saveChanges": "Simpan Perubahan",
+  "saveAsNew": "Simpan sebagai Desain Baru",
+  "orSaveCopy": "Atau simpan salinan dengan nama lain.",
+  "nothingToSave": "Belum ada perubahan untuk disimpan.",
+  "collectionFull": "Koleksimu sudah berisi {n} desain. Pilih satu desain untuk diganti. Desain lama tidak bisa dikembalikan.",
+  "@collectionFull": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
+  "replaceDesign": "Ganti desain ini",
+  "pickReplace": "Pilih desain yang mau diganti.",
+  "overwriteTitle": "Ganti desain di Slot {n}?",
+  "@overwriteTitle": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
+  "overwriteBody": "\"{name}\" akan diganti dengan racikanmu sekarang.",
+  "@overwriteBody": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "replace": "Ganti",
+  "designSaved": "Desain tersimpan di Slot {n}.",
+  "@designSaved": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
+  "view": "Lihat",
+  "saving": "Menyimpan…",
+  "collectionCount": "{n} dari {max} desain tersimpan di perangkat ini",
+  "@collectionCount": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      },
+      "max": {
+        "type": "int"
+      }
+    }
+  },
+  "designOptions": "Pilihan untuk {name}",
+  "@designOptions": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "openDesign": "Buka {name}",
+  "@openDesign": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "openInComposer": "Buka di Racik",
+  "rename": "Ubah nama",
+  "deleteDesign": "Hapus desain",
+  "newTile": "Racik baru",
+  "collectionEmptyTitle": "Belum ada desain tersimpan di perangkat ini.",
+  "collectionEmptyBody": "Racik charm pertamamu lalu ketuk Simpan desain. Koleksi muat {n} desain.",
+  "@collectionEmptyBody": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
+  "saveName": "Simpan nama",
+  "renamed": "Nama desain diubah.",
+  "deleteTitle": "Hapus desain ini?",
+  "deleteBody": "Slot {n}, \"{name}\", akan dihapus dari perangkat ini.",
+  "@deleteBody": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      },
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "designDeleted": "Desain dihapus.",
+  "cannotOpen": "Tidak bisa dibuka",
+  "dirtyTitle": "Racikanmu belum disimpan",
+  "dirtyBody": "Kalau kamu lanjut, perubahan di layar Racik akan hilang.",
+  "continueWithoutSaving": "Lanjut tanpa menyimpan",
+  "saveFirst": "Simpan dahulu",
+  "loginBody": "Opsional. Desainmu tersimpan tanpa akun.",
+  "signUpBody": "Opsional, untuk nama dan gambar profil.",
+  "name": "Nama",
+  "nameHint": "Nama panggilanmu",
+  "email": "Email",
+  "emailHint": "nama@email.com",
+  "password": "Kata sandi",
+  "passwordRule": "Minimal 8 karakter",
+  "showPassword": "Lihat kata sandi",
+  "hidePassword": "Sembunyikan kata sandi",
+  "consent": "Saya setuju nama dan email saya disimpan di perangkat ini.",
+  "demoTitle": "Ini akun demo.",
+  "demoBody": "Kata sandi tidak disimpan dan tidak diperiksa. Jangan pakai kata sandi aslimu.",
+  "continueAsGuest": "Lanjut sebagai tamu",
+  "errName": "Isi namamu dulu.",
+  "errNameLong": "Nama maksimal 40 huruf.",
+  "errEmail": "Tulis email yang lengkap, contoh nama@email.com.",
+  "errEmailTaken": "Email ini sudah terdaftar. Masuk dengan email ini.",
+  "errEmailUnknown": "Email ini belum terdaftar di perangkat ini. Buat akun dulu.",
+  "errPassword": "Kata sandi minimal 8 karakter.",
+  "errConsent": "Centang persetujuan untuk membuat akun.",
+  "alreadyIn": "Kamu sudah masuk",
+  "alreadyInBody": "Akun yang dipakai: {name}. Keluar dulu dari Profil kalau mau memakai akun lain.",
+  "@alreadyInBody": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "openProfile": "Buka profil",
+  "profileCount": "{n} dari {max} desain tersimpan",
+  "@profileCount": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      },
+      "max": {
+        "type": "int"
+      }
+    }
+  },
+  "account": "Akun",
+  "display": "Tampilan",
+  "editProfile": "Ubah profil",
+  "myCollection": "Koleksi saya",
+  "language": "Bahasa",
+  "reduceMotion": "Kurangi animasi",
+  "reduceMotionBody": "Matikan gerakan charm dan lembar",
+  "help": "Bantuan",
+  "logOut": "Keluar",
+  "deleteAccount": "Hapus akun",
+  "passLabel": "ORBIÉ PASS",
+  "guestTitle": "Kamu belum masuk",
+  "guestBody": "Akun tidak wajib. Desainmu tetap tersimpan di perangkat ini.",
+  "profilePicture": "Gambar profil",
+  "saveProfile": "Simpan profil",
+  "profileSaved": "Profil disimpan.",
+  "loggedOut": "Kamu sudah keluar.",
+  "logOutTitle": "Keluar dari akun?",
+  "logOutBody": "Desainmu tetap tersimpan di Koleksi pada perangkat ini.",
+  "deleteAccountTitle": "Hapus akun?",
+  "deleteAccountBody": "Nama, email, dan gambar profilmu akan dihapus dan tidak bisa dikembalikan. Desain di Koleksi tetap ada.",
+  "accountDeleted": "Akun sudah dihapus.",
+  "help1Q": "Di mana desain saya disimpan?",
+  "help1A": "Di perangkat yang kamu pakai sekarang. Desain tidak muncul di ponsel lain, dan hilang kalau data aplikasi dihapus.",
+  "help2Q": "Apakah harganya harga asli?",
+  "help2A": "Bukan. Harga adalah simulasi untuk membandingkan desain. Kamu tidak bisa membeli charm di sini.",
+  "help3Q": "Kenapa tidak ada tampilan 3D?",
+  "help3A": "Versi ponsel memakai gambar 2D supaya ringan. Bentuk dan ukuran gambarnya ilustrasi.",
+  "help4Q": "Bagaimana kalau lupa kata sandi?",
+  "help4A": "Ini akun demo, jadi kata sandi tidak diperiksa. Masuk dengan email yang sama dan kata sandi apa saja, minimal 8 karakter."
+}
