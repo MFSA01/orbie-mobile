@@ -5,6 +5,7 @@ import '../../../core/theme/orbie_colors.dart';
 import '../../../core/theme/orbie_gradients.dart';
 import '../../../core/theme/orbie_theme.dart';
 import '../../../core/utils/format.dart';
+import '../../../domain/entities/catalog_product.dart';
 import '../../../domain/entities/composition.dart';
 import '../../illustration/product_art.dart';
 import '../../state/catalog_state.dart';
@@ -28,15 +29,26 @@ class _CompositionList extends ConsumerWidget {
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     final l10n = context.l10n;
-    final rules = ref.watch(catalogContextProvider).rules;
+    final catalog = ref.watch(catalogContextProvider);
+    final rules = catalog.rules;
     final c = ref.watch(composerProvider).composition;
     final slots = rules.slots(c);
+    final chain = rules.product(c.chain.productId)!;
+    final placements = c.placements(rules.capacityAnchors(chain));
     final parts = <DesignInstance>[
       c.base,
       c.connector,
       c.chain,
-      for (final a in c.charmLinks) c.instance(a.childInstance)!,
+      for (final p in placements) p.charm,
     ];
+    final ringCounts = <String, int>{};
+    for (final part in c.instances) {
+      final product = rules.product(part.productId)!;
+      if (product.role == ProductRole.connector &&
+          part.id != InstanceIds.connector) {
+        ringCounts.update(part.productId, (n) => n + 1, ifAbsent: () => 1);
+      }
+    }
     return Column(
       crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [
@@ -44,7 +56,14 @@ class _CompositionList extends ConsumerWidget {
           l10n.slotUsage(slots.used, slots.capacity),
           style: context.text.bodyMedium,
         ),
-        for (final part in parts) _PartRow(part: part, slot: c.slotOf(part.id)),
+        for (final part in parts)
+          _PartRow(part: part, slot: rules.slotOf(c, part.id)),
+        for (final entry in ringCounts.entries)
+          _RingAggregateRow(
+            product: rules.product(entry.key)!,
+            count: entry.value,
+            colorId: c.connector.colorId,
+          ),
         if (slots.used == 0)
           Padding(
             padding: const EdgeInsets.symmetric(vertical: 16),
@@ -133,6 +152,65 @@ class _PartRow extends ConsumerWidget {
         ),
         Text(formatRupiah(product.price), style: orbiePrice),
       ],
+    );
+  }
+}
+
+/// Ring otomatis ditampilkan per jenis, bukan satu baris per charm.
+class _RingAggregateRow extends ConsumerWidget {
+  const _RingAggregateRow({
+    required this.product,
+    required this.count,
+    required this.colorId,
+  });
+
+  final CatalogProduct product;
+  final int count;
+  final String colorId;
+
+  @override
+  Widget build(BuildContext context, WidgetRef ref) {
+    final color = product.colorOrDefault(colorId);
+    final size =
+        product.sizeBadge?.of(context.lang) ?? product.size.of(context.lang);
+    return Container(
+      constraints: const BoxConstraints(minHeight: 52),
+      padding: const EdgeInsets.symmetric(vertical: 4),
+      decoration: const BoxDecoration(
+        border: Border(bottom: BorderSide(color: OrbieColors.cardLine)),
+      ),
+      child: Row(
+        children: [
+          ArtTile(
+            padding: const EdgeInsets.all(4),
+            child: ProductArt(product: product, colorId: colorId, size: 32),
+          ),
+          Expanded(
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                Text(
+                  context.l10n.charmRingAggregate(size, count),
+                  style: context.text.labelMedium,
+                ),
+                Row(
+                  children: [
+                    ColorDot(color: color, size: 10),
+                    const SizedBox(width: 6),
+                    Flexible(
+                      child: Text(
+                        color.label.of(context.lang),
+                        style: context.text.bodySmall,
+                      ),
+                    ),
+                  ],
+                ),
+              ],
+            ),
+          ),
+          Text(formatRupiah(product.price * count), style: orbiePrice),
+        ],
+      ),
     );
   }
 }

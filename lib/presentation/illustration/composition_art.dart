@@ -100,7 +100,8 @@ class _Layout {
     final bottom = baseBottom(base.id) * _baseScale;
     final ringY = bottom + 9;
     final chainY = ringY + 6;
-    final chainLength = chain.slotCount * linkPitch;
+    pitch = chain.slotCount >= 14 ? 16.0 : linkPitch;
+    final chainLength = chain.slotCount * pitch;
     viewBox = Rect.fromLTWH(
       inset,
       -4,
@@ -124,7 +125,7 @@ class _Layout {
         Rect.fromLTWH(_x - 24, chainY + 10, 48, chainLength),
         (canvas, color, selected) => paintShapes(
           canvas,
-          chainShapes(chain, _x, chainY),
+          chainShapes(chain, _x, chainY, pitch: pitch),
           color,
           selected: selected,
         ),
@@ -145,13 +146,10 @@ class _Layout {
           );
         },
       ),
-      for (final link in composition.charmLinks)
-        _charm(
-          composition.instance(link.childInstance)!,
-          rules,
-          chain.slotAnchors.indexOf(link.parentAnchor),
-          chainY,
-        ),
+      for (final placement in composition.placements(
+        rules.capacityAnchors(chain),
+      ))
+        _charm(placement, rules, placement.slot - 1, chainY, chain.id),
     ];
   }
 
@@ -160,39 +158,59 @@ class _Layout {
   static const _ringScale = 0.34;
 
   final Composition composition;
+  late final double pitch;
   late final Rect viewBox;
 
   /// Urut dari belakang ke depan.
   late final List<_Part> parts;
 
   _Part _charm(
-    DesignInstance instance,
+    CharmPlacement placement,
     CompositionRules rules,
-    int slot,
+    int slotIndex,
     double chainY,
+    String chainId,
   ) {
+    final instance = placement.charm;
+    final ringInstance = placement.ring;
     final product = rules.product(instance.productId)!;
-    final side = slot.isOdd ? 1.0 : -1.0;
-    final y = chainY + linkPitch * (slot + 0.5);
-    final x = _x + side * 28;
+    final ringProduct = rules.product(ringInstance.productId)!;
+    final ringColor = Color(
+      ringProduct.colorOrDefault(ringInstance.colorId).argb,
+    );
+    final side = slotIndex.isOdd ? 1.0 : -1.0;
+    final linkY = chainId == 'chain-02-plastic-oval'
+        ? chainY + pitch * (2 * (slotIndex ~/ 2) + 1)
+        : chainY + pitch * (slotIndex + 0.5);
+    final ringCenter = Offset(_x + side * 15, linkY + 2);
+    final y = linkY + 10;
+    final x = _x + side * 36;
     final hang = hangPoint(product.id);
+    final ringScale = ringInstance.productId == CatalogIds.topRing
+        ? 0.22
+        : 0.18;
     return _Part(
       instance,
       product,
-      Rect.fromCircle(center: Offset(x + side * 7, y + 20), radius: 21),
+      Rect.fromLTRB(
+        (ringCenter.dx - 12) < (x - 22) ? ringCenter.dx - 12 : x - 22,
+        y - 12,
+        (ringCenter.dx + 12) > (x + 22) ? ringCenter.dx + 12 : x + 22,
+        y + 40,
+      ),
       (canvas, color, selected) {
-        canvas.drawOval(
-          Rect.fromCenter(
-            center: Offset(_x + side * 18, y + 1),
-            width: 20,
-            height: 9,
-          ),
-          Paint()
-            ..style = PaintingStyle.stroke
-            ..strokeWidth = 2.2
-            ..color = mixTone(color, 20, 0.3),
+        canvas.save();
+        canvas.translate(ringCenter.dx, ringCenter.dy);
+        canvas.scale(ringScale);
+        canvas.translate(-60, -60);
+        paintShapes(
+          canvas,
+          productShapes(ringProduct),
+          ringColor,
+          widthScale: 1.1,
         );
-        canvas.translate(x, y + 3);
+        canvas.restore();
+        canvas.translate(x, y + 2);
         canvas.rotate(side * -13 * 3.1415926535 / 180);
         canvas.scale(0.5);
         canvas.translate(-hang.dx, -hang.dy);
@@ -232,11 +250,12 @@ class _Layout {
     final area = Rect.fromLTWH(ring.center.dx - size / 2, top, size, size);
     final baseBottom = base.bottom < area.top ? base.bottom : area.top;
     final baseTop = baseBottom - min < base.top ? baseBottom - min : base.top;
+    final baseWidth = base.width < min ? min : base.width;
     return [
       Rect.fromLTRB(
-        base.left,
-        baseTop < viewBox.top ? viewBox.top : baseTop,
-        base.right,
+        base.center.dx - baseWidth / 2,
+        baseTop,
+        base.center.dx + baseWidth / 2,
         baseBottom,
       ),
       Rect.fromLTRB(

@@ -60,7 +60,7 @@ class _ProductDetailScreenState extends ConsumerState<ProductDetailScreen> {
     final specs = [
       (l10n.material, p.material.of(context.lang)),
       (l10n.size, p.size.of(context.lang)),
-      if (p.slotCount > 0) (l10n.holds, l10n.holdsCharms(p.slotCount)),
+      if (p.slotCount > 0) (l10n.holds, l10n.holdsCharms(p.charmCapacity)),
     ];
     return PageFrame(
       header: OrbieHeader(
@@ -94,7 +94,7 @@ class _ProductDetailScreenState extends ConsumerState<ProductDetailScreen> {
           ),
           const SizedBox(height: 16),
           ColorDots(
-            colors: p.allowedColors,
+            colors: p.selectableColors,
             selected: color,
             onSelect: (c) => setState(() => _colorId = c.id),
           ),

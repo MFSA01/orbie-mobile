@@ -168,7 +168,7 @@ class _ComponentCard extends ConsumerWidget {
     final compact = MediaQuery.sizeOf(context).height <= 720;
     final caption = switch (product.role) {
       ProductRole.charm => inUse ? l10n.inUseCount(installed.length) : '',
-      ProductRole.chain => l10n.holdsCount(product.slotCount),
+      ProductRole.chain => l10n.holdsCount(product.charmCapacity),
       _ => inUse ? l10n.inUse : '',
     };
     final nameStyle = context.text.labelSmall!.copyWith(
@@ -319,7 +319,7 @@ class _Inspector extends ConsumerWidget {
       return Padding(
         padding: const EdgeInsets.fromLTRB(20, 14, 20, 14),
         child: Text(
-          state.composition.charmLinks.isEmpty
+          state.composition.ringCharmLinks.isEmpty
               ? context.l10n.chainEmpty
               : context.l10n.pickCharm,
           style: context.text.bodyMedium,
@@ -419,7 +419,7 @@ class _InstalledPart extends ConsumerWidget {
         child: Row(
           spacing: 6,
           children: [
-            for (final c in product.allowedColors)
+            for (final c in product.selectableColors)
               ColorPill(
                 color: c,
                 selected: c.id == part.colorId,
@@ -443,7 +443,9 @@ class _InstalledCharm extends ConsumerWidget {
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     final l10n = context.l10n;
-    final slot = ref.watch(composerProvider).composition.slotOf(part.id)!;
+    final c = ref.watch(composerProvider).composition;
+    final rules = ref.watch(catalogContextProvider).rules;
+    final slot = rules.slotOf(c, part.id)!;
     return Padding(
       padding: const EdgeInsets.fromLTRB(20, 12, 20, 12),
       child: Row(

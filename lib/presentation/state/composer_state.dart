@@ -2,6 +2,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../domain/entities/catalog_product.dart';
 import '../../domain/entities/composition.dart';
+import '../../domain/entities/validation_outcome.dart';
 import '../../domain/services/catalog_context.dart';
 import '../../domain/services/composition_rules.dart';
 import 'catalog_state.dart';
@@ -80,7 +81,7 @@ class ComposerNotifier extends Notifier<ComposerState> {
   void selectTab(ProductRole tab) {
     final instanceId = switch (tab) {
       ProductRole.charm =>
-        state.composition.charmLinks.lastOrNull?.childInstance,
+        state.composition.ringCharmLinks.lastOrNull?.childInstance,
       ProductRole.chain => InstanceIds.chain,
       _ => InstanceIds.base,
     };
@@ -123,8 +124,18 @@ class ComposerNotifier extends Notifier<ComposerState> {
   /// Dari Detail produk: pasang komponen beserta warnanya dalam satu langkah.
   RuleResult useProduct(String productId, String colorId) {
     if (_catalog.rules.product(productId)?.role == ProductRole.connector) {
-      // Ring sambung selalu terpasang, jadi hanya warnanya yang berubah.
-      return changeColor(InstanceIds.connector, colorId);
+      // Ring sambung selalu terpasang. Ring 6 mm mengikuti ring 10 mm otomatis
+      // untuk charm, jadi kartu ini hanya mengubah warna ring 10 mm.
+      if (productId == CatalogIds.topRing) {
+        return changeColor(InstanceIds.connector, colorId);
+      }
+      return RuleResult.rejected(
+        state.composition,
+        const Rejection(
+          RejectionReason.invalidChoice,
+          ValidationOutcome.notRepresented,
+        ),
+      );
     }
     var result = _place(productId);
     if (result.isAccepted) {

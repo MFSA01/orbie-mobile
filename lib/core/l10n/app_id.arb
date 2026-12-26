@@ -72,9 +72,9 @@
   "ribbon3": "Gantung di tasmu",
   "howTitle": "Cara meracik",
   "how1Title": "Pilih base",
-  "how1Body": "Base mengait ke tasmu. Ada 3 bentuk.",
+  "how1Body": "Base mengait ke tasmu. Pilih bentuk dan warna yang cocok.",
   "how2Title": "Pasang rantai dan charm",
-  "how2Body": "Satu rantai muat 4, 6, atau 8 charm.",
+  "how2Body": "Satu rantai muat hingga 14 charm, tergantung panjangnya.",
   "how3Title": "Simpan desainmu",
   "how3Body": "Kamu bisa menyimpan 5 desain di perangkat ini.",
   "pickedCharms": "Charm pilihan",
@@ -89,7 +89,7 @@
   "faq4A": "Tidak persis. Gambar adalah ilustrasi. Ukuran tiap komponen tertulis di katalog.",
   "ctaTitle": "Siap racik charm versimu?",
   "ctaBody": "Mulai dari satu base, lalu gantung charm favoritmu.",
-  "catalogBody": "Ada {n} komponen dan 1 ring sambung. Ketuk satu komponen untuk melihat warna dan ukurannya.",
+  "catalogBody": "Ada {n} komponen dan ring sambung otomatis. Ketuk satu komponen untuk melihat warna dan ukurannya.",
   "@catalogBody": {
     "placeholders": {
       "n": {
@@ -97,7 +97,7 @@
       }
     }
   },
-  "ringBody": "Menyambungkan base dan rantai. Terpasang otomatis di setiap racikan, jadi kamu cukup memilih warnanya.",
+  "ringBody": "Kartu ini ring 10 mm untuk sambungan base dan rantai. Ring charm 6 mm terpasang otomatis dan mengikuti warnanya; charm LICHÉRA memakai ring 10 mm.",
   "filterAll": "Semua",
   "roleBase": "Base",
   "roleChain": "Rantai",
@@ -393,7 +393,7 @@
   },
   "rolesTitle": "Empat peran untuk racikanmu",
   "roleBaseBody": "Pengait utama, pusat orbit",
-  "roleConnectorBody": "Penghubung base dan rantai, terpasang otomatis",
+  "roleConnectorBody": "Penghubung base dan rantai; ring charm mengikuti warnanya otomatis",
   "roleChainBody": "Jalur gantung dengan {slots} slot",
   "@roleChainBody": {
     "placeholders": {
@@ -442,6 +442,17 @@
     "placeholders": {
       "color": {
         "type": "String"
+      }
+    }
+  },
+  "charmRingAggregate": "Ring charm {size} ×{count}",
+  "@charmRingAggregate": {
+    "placeholders": {
+      "size": {
+        "type": "String"
+      },
+      "count": {
+        "type": "int"
       }
     }
   },

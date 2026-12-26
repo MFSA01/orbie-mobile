@@ -18,7 +18,9 @@ import 'package:orbie_mobile/presentation/state/catalog_state.dart';
 import 'package:orbie_mobile/presentation/state/composer_state.dart';
 import 'package:orbie_mobile/presentation/state/settings_state.dart';
 
-/// Isi folder ini memakai mock dan boleh dihapus bersama lib/data/mock/.
+import 'fixture_catalog.dart';
+
+/// Isi folder ini memakai salinan fixture manifest dan mock desain/akun.
 const mini = 'charm-03-mini-star';
 
 Future<void> loadFonts() async {
@@ -82,8 +84,9 @@ class AppRobot {
           designRepositoryProvider.overrideWithValue(
             MockDesignRepository(sampleCount: saved),
           ),
-          if (catalog != null)
-            catalogRepositoryProvider.overrideWithValue(catalog),
+          catalogRepositoryProvider.overrideWithValue(
+            catalog ?? const FixtureCatalogRepository(),
+          ),
         ],
         child: const OrbieApp(),
       ),

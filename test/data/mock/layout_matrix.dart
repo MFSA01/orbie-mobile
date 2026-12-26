@@ -1,20 +1,21 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
-import 'package:orbie_mobile/data/mock/mock_catalog_data.dart';
 import 'package:orbie_mobile/domain/entities/catalog_product.dart';
 import 'package:orbie_mobile/domain/entities/catalog_snapshot.dart';
 import 'package:orbie_mobile/domain/repositories/catalog_repository.dart';
 import 'package:orbie_mobile/presentation/screens/home/roles_section.dart';
+import 'package:orbie_mobile/presentation/state/composer_state.dart';
 import 'package:orbie_mobile/presentation/widgets/brand_links.dart';
 import 'package:orbie_mobile/presentation/widgets/context_ext.dart';
 import 'package:orbie_mobile/presentation/widgets/orbie_card.dart';
 
+import 'fixture_catalog.dart';
 import 'harness.dart';
 
 class _BrokenCatalog implements CatalogRepository {
   @override
   Future<CatalogSnapshot> loadCatalog() async => const CatalogSnapshot(
-    identity: mockCatalogIdentity,
+    identity: fixtureIdentity,
     products: [],
     starterDesign: {},
   );
@@ -63,9 +64,7 @@ final _scenes = <_Scene>[
   _s('katalog', (r) => r.go('/katalog')),
   _s('katalog-ring', (r) async {
     await r.go('/katalog');
-    await r.tapOn(
-      find.bySemanticsLabel(r.l.localeName == 'id' ? 'Emas' : 'Gold'),
-    );
+    await r.tapOn(find.bySemanticsLabel('Gold'));
     await r.tester.ensureVisible(find.text(r.l.useInDesign));
     await r.settle();
   }),
@@ -100,7 +99,7 @@ final _scenes = <_Scene>[
     await r.push('/racik');
   }),
   _s('racik-penuh', (r) async {
-    await r.addCharms(8);
+    await r.addCharms(14);
     await r.push('/racik');
     await r.tapOn(find.textContaining('&').first);
     await r.tap(r.l.addCharm);
@@ -110,14 +109,22 @@ final _scenes = <_Scene>[
     await r.addCharms(5);
     await r.push('/racik');
     await r.tap(r.l.roleChain);
-    await r.tapOn(
-      find.textContaining(r.l.localeName == 'id' ? 'Oval' : 'Oval').first,
-    );
+    await r.tapOn(find.textContaining('Extender Chain (4-Link)').first);
     await r.tap(r.l.swapChain);
     expect(find.text(r.l.rejectShort(4, 5)), findsOneWidget);
   }),
   _s('racik-komposisi', (r) async {
     await r.addCharms(8);
+    await r.push('/racik');
+    await r.tap(r.l.viewDetails);
+  }),
+  _s('racik-komposisi-resin', (r) async {
+    final notifier = r.container.read(composerProvider.notifier);
+    for (var i = 0; i < 2; i++) {
+      notifier.useProduct(mini, 'silver');
+    }
+    notifier.useProduct('charm-lichera-letter-k', 'lichera-mystic-veil');
+    await r.tester.pumpAndSettle();
     await r.push('/racik');
     await r.tap(r.l.viewDetails);
   }),

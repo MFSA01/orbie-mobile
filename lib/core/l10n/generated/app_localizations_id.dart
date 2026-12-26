@@ -146,13 +146,15 @@ class AppLocalizationsId extends AppLocalizations {
   String get how1Title => 'Pilih base';
 
   @override
-  String get how1Body => 'Base mengait ke tasmu. Ada 3 bentuk.';
+  String get how1Body =>
+      'Base mengait ke tasmu. Pilih bentuk dan warna yang cocok.';
 
   @override
   String get how2Title => 'Pasang rantai dan charm';
 
   @override
-  String get how2Body => 'Satu rantai muat 4, 6, atau 8 charm.';
+  String get how2Body =>
+      'Satu rantai muat hingga 14 charm, tergantung panjangnya.';
 
   @override
   String get how3Title => 'Simpan desainmu';
@@ -202,12 +204,12 @@ class AppLocalizationsId extends AppLocalizations {
 
   @override
   String catalogBody(int n) {
-    return 'Ada $n komponen dan 1 ring sambung. Ketuk satu komponen untuk melihat warna dan ukurannya.';
+    return 'Ada $n komponen dan ring sambung otomatis. Ketuk satu komponen untuk melihat warna dan ukurannya.';
   }
 
   @override
   String get ringBody =>
-      'Menyambungkan base dan rantai. Terpasang otomatis di setiap racikan, jadi kamu cukup memilih warnanya.';
+      'Kartu ini ring 10 mm untuk sambungan base dan rantai. Ring charm 6 mm terpasang otomatis dan mengikuti warnanya; charm LICHÉRA memakai ring 10 mm.';
 
   @override
   String get filterAll => 'Semua';
@@ -680,7 +682,7 @@ class AppLocalizationsId extends AppLocalizations {
 
   @override
   String get roleConnectorBody =>
-      'Penghubung base dan rantai, terpasang otomatis';
+      'Penghubung base dan rantai; ring charm mengikuti warnanya otomatis';
 
   @override
   String roleChainBody(String slots) {
@@ -721,6 +723,11 @@ class AppLocalizationsId extends AppLocalizations {
   @override
   String connectorColor(String color) {
     return 'Ring Sambung: $color';
+  }
+
+  @override
+  String charmRingAggregate(String size, int count) {
+    return 'Ring charm $size ×$count';
   }
 
   @override

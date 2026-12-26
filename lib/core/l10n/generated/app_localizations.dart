@@ -347,7 +347,7 @@ abstract class AppLocalizations {
   /// No description provided for @how1Body.
   ///
   /// In id, this message translates to:
-  /// **'Base mengait ke tasmu. Ada 3 bentuk.'**
+  /// **'Base mengait ke tasmu. Pilih bentuk dan warna yang cocok.'**
   String get how1Body;
 
   /// No description provided for @how2Title.
@@ -359,7 +359,7 @@ abstract class AppLocalizations {
   /// No description provided for @how2Body.
   ///
   /// In id, this message translates to:
-  /// **'Satu rantai muat 4, 6, atau 8 charm.'**
+  /// **'Satu rantai muat hingga 14 charm, tergantung panjangnya.'**
   String get how2Body;
 
   /// No description provided for @how3Title.
@@ -449,13 +449,13 @@ abstract class AppLocalizations {
   /// No description provided for @catalogBody.
   ///
   /// In id, this message translates to:
-  /// **'Ada {n} komponen dan 1 ring sambung. Ketuk satu komponen untuk melihat warna dan ukurannya.'**
+  /// **'Ada {n} komponen dan ring sambung otomatis. Ketuk satu komponen untuk melihat warna dan ukurannya.'**
   String catalogBody(int n);
 
   /// No description provided for @ringBody.
   ///
   /// In id, this message translates to:
-  /// **'Menyambungkan base dan rantai. Terpasang otomatis di setiap racikan, jadi kamu cukup memilih warnanya.'**
+  /// **'Kartu ini ring 10 mm untuk sambungan base dan rantai. Ring charm 6 mm terpasang otomatis dan mengikuti warnanya; charm LICHÉRA memakai ring 10 mm.'**
   String get ringBody;
 
   /// No description provided for @filterAll.
@@ -1283,7 +1283,7 @@ abstract class AppLocalizations {
   /// No description provided for @roleConnectorBody.
   ///
   /// In id, this message translates to:
-  /// **'Penghubung base dan rantai, terpasang otomatis'**
+  /// **'Penghubung base dan rantai; ring charm mengikuti warnanya otomatis'**
   String get roleConnectorBody;
 
   /// No description provided for @roleChainBody.
@@ -1345,6 +1345,12 @@ abstract class AppLocalizations {
   /// In id, this message translates to:
   /// **'Ring Sambung: {color}'**
   String connectorColor(String color);
+
+  /// No description provided for @charmRingAggregate.
+  ///
+  /// In id, this message translates to:
+  /// **'Ring charm {size} ×{count}'**
+  String charmRingAggregate(String size, int count);
 
   /// No description provided for @change.
   ///

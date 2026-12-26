@@ -74,9 +74,24 @@ final Map<String, List<ArtShape>> _shapes = {
     _o(60, 22, 5, 3, ArtFill.glass),
     _p('M38 45 C44 36 52 34 60 40', 3, highlight: true),
   ],
-  'connector-01-jump-ring': [
+  'base-04-lobster-clasp': [
+    _p('M52 28 L52 16', 5),
+    _o(52, 13, 6, 4),
+    _p(
+      'M52 28 C33 30 24 42 27 60 C31 80 48 96 66 93 C84 90 94 70 86 52 C80 39 68 33 58 39 L58 61',
+      7,
+      fill: ArtFill.body,
+    ),
+    _p('M64 68 L76 80', 4),
+    _p('M39 58 C43 49 51 46 59 48', 3, highlight: true),
+  ],
+  'connector-01-jump-ring-10mm': [
     _o(60, 60, 34, 8),
     _p('M43 38 C48 34 54 32 60 32', 3, highlight: true),
+  ],
+  'connector-01-jump-ring-6mm': [
+    _o(60, 60, 26, 6),
+    _p('M47 41 C51 38 55 37 60 37', 2.5, highlight: true),
   ],
   'charm-01-double-starburst': [
     _o(52, 22, 5, 3, ArtFill.glass),
@@ -109,6 +124,21 @@ final Map<String, List<ArtShape>> _shapes = {
     ),
     _p('M52 55 L59 52', 3, highlight: true),
   ],
+  'charm-lichera-letter-k': [
+    _o(60, 20, 5, 3, ArtFill.glass),
+    _p('M43 28 L43 94', 10),
+    _p('M80 30 L47 59', 9),
+    _p('M57 54 L82 94', 9),
+  ],
+  'charm-lichera-letter-o': [
+    _o(60, 20, 5, 3, ArtFill.glass),
+    _o(60, 61, 28, 12),
+  ],
+  'charm-lichera-letter-f': [
+    _o(60, 20, 5, 3, ArtFill.glass),
+    _p('M45 94 L45 28 L84 28', 10),
+    _p('M45 58 L74 58', 9),
+  ],
 };
 
 /// Gambar netral untuk produk yang belum punya ilustrasi.
@@ -119,6 +149,9 @@ Offset hangPoint(String productId) => switch (productId) {
   'charm-01-double-starburst' => const Offset(52, 22),
   'charm-02-crescent-moon-star' => const Offset(58, 20),
   'charm-03-mini-star' => const Offset(60, 24),
+  'charm-lichera-letter-k' => const Offset(60, 20),
+  'charm-lichera-letter-o' => const Offset(60, 20),
+  'charm-lichera-letter-f' => const Offset(60, 20),
   _ => const Offset(60, 30),
 };
 
@@ -126,19 +159,35 @@ double baseBottom(String productId) => switch (productId) {
   'base-01-star-ring' => 81,
   'base-02-round-spring-ring' => 99,
   'base-03-heart-carabiner' => 98,
+  'base-04-lobster-clasp' => 96,
   _ => 90,
 };
 
 /// Mata rantai mulai dari titik ([x], [y]) ke bawah.
-List<ArtShape> chainShapes(CatalogProduct p, double x, double y) => [
-  for (var i = 0; i < p.slotCount; i++)
-    _link(p, i, Offset(x, y + linkPitch * (i + 0.5))),
-];
+List<ArtShape> chainShapes(
+  CatalogProduct p,
+  double x,
+  double y, {
+  double pitch = linkPitch,
+}) {
+  if (p.id == 'chain-02-plastic-oval') {
+    // Delapan anchor = empat mata rantai, masing-masing punya sisi kiri/kanan.
+    final links = (p.slotCount / 2).ceil();
+    return [
+      for (var i = 0; i < links; i++)
+        _link(p, i, Offset(x, y + pitch * (2 * i + 1))),
+    ];
+  }
+  return [
+    for (var i = 0; i < p.slotCount; i++)
+      _link(p, i, Offset(x, y + pitch * (i + 0.5))),
+  ];
+}
 
 ArtShape _link(CatalogProduct p, int i, Offset center) {
   final upright = i.isEven;
   if (p.id == 'chain-02-plastic-oval') {
-    final size = upright ? const Size(25, 29) : const Size(48, 20);
+    final size = upright ? const Size(32, 38) : const Size(54, 25);
     final rect = Rect.fromCenter(
       center: center,
       width: size.width,

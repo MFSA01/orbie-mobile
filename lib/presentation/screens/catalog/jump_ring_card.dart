@@ -120,7 +120,7 @@ class _JumpRingCardState extends ConsumerState<JumpRingCard> {
             ),
             const SizedBox(height: 16),
             ColorDots(
-              colors: p.allowedColors,
+              colors: p.selectableColors,
               selected: color,
               textColor: OrbieColors.paper,
               mutedColor: OrbieColors.nightText,

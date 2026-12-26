@@ -44,9 +44,9 @@ class ProductCard extends ConsumerWidget {
       label: [
         name,
         price,
-        l10n.cardColors(product.allowedColors.length, colorName),
+        l10n.cardColors(product.selectableColors.length, colorName),
         specs,
-        if (product.slotCount > 0) l10n.charmSlots(product.slotCount),
+        if (product.slotCount > 0) l10n.charmSlots(product.charmCapacity),
         if (isStarter) l10n.starter,
       ].join('. '),
       builder: (context, pressed) => ShapedCard(
@@ -91,7 +91,7 @@ class ProductCard extends ConsumerWidget {
                   ),
                   if (product.slotCount > 0) ...[
                     const SizedBox(height: 8),
-                    InfoChip(l10n.charmSlots(product.slotCount)),
+                    InfoChip(l10n.charmSlots(product.charmCapacity)),
                   ],
                 ],
               ),
@@ -125,7 +125,7 @@ class ProductCard extends ConsumerWidget {
 
   /// Hanya informasi. Warna dipilih di Detail atau Racik.
   Widget _colors(BuildContext context, String defaultName) {
-    final colors = product.allowedColors;
+    final colors = product.selectableColors;
     final rest = colors.length - maxDots;
     return Wrap(
       spacing: 4,

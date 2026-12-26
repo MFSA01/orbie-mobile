@@ -1,6 +1,7 @@
 import 'package:flutter_test/flutter_test.dart';
 import 'package:orbie_mobile/domain/entities/composition.dart';
 import 'package:orbie_mobile/presentation/state/catalog_state.dart';
+import 'package:orbie_mobile/presentation/state/composer_state.dart';
 import 'package:orbie_mobile/presentation/state/saved_designs_state.dart';
 import 'package:orbie_mobile/presentation/widgets/orbie_bottom_nav.dart';
 
@@ -16,25 +17,25 @@ void main() {
   ) async {
     final r = await AppRobot.start(t);
     await r.tap(r.l.startCreating);
-    expect(find.text('Rp 2.920'), findsOneWidget);
-    expect(find.text('0/8 slot'), findsOneWidget);
+    expect(find.text('Rp 2.950'), findsOneWidget);
+    expect(find.text('0/14 slot'), findsOneWidget);
     expect(find.text(r.l.priceDisclaimer), findsOneWidget);
     expect(find.text(r.l.referenceNotice), findsOneWidget);
 
     await r.tap(r.l.roleCharm);
     await r.tap('Bintang Mini');
     expect(find.text(r.l.cardSelected('Charm Bintang Mini')), findsOneWidget);
-    expect(find.text('Rp 2.920'), findsOneWidget);
-    expect(find.text('0/8 slot'), findsOneWidget);
+    expect(find.text('Rp 2.950'), findsOneWidget);
+    expect(find.text('0/14 slot'), findsOneWidget);
 
     await r.tap(r.l.addCharm);
-    expect(find.text('Rp 3.320'), findsOneWidget);
-    expect(find.text('1/8 slot'), findsOneWidget);
+    expect(find.text('Rp 3.430'), findsOneWidget);
+    expect(find.text('1/14 slot'), findsOneWidget);
 
     await r.tap(r.l.remove);
-    expect(find.text('Rp 2.920'), findsOneWidget);
+    expect(find.text('Rp 2.950'), findsOneWidget);
     await r.tapOn(find.bySemanticsLabel(r.l.undo));
-    expect(find.text('Rp 3.320'), findsOneWidget);
+    expect(find.text('Rp 3.430'), findsOneWidget);
   });
 
   testWidgets('bagian struktural tidak punya tombol hapus', (t) async {
@@ -47,11 +48,11 @@ void main() {
       expect(find.text(r.l.remove), findsNothing);
     }
     await r.tap(r.l.viewDetails);
-    await r.tap('Ring Sambung 8 mm');
+    await r.tap('Jump Ring 10 mm');
     expect(r.composer.selectedInstanceId, InstanceIds.connector);
     expect(find.text(r.l.remove), findsNothing);
-    await r.tap('Emas');
-    expect(r.composition.connector.colorId, 'emas');
+    await r.tap('Gold');
+    expect(r.composition.connector.colorId, 'gold');
   });
 
   testWidgets('rantai lebih pendek ditolak tanpa mengubah racikan', (t) async {
@@ -60,10 +61,28 @@ void main() {
     final before = r.composition;
     await r.push('/racik');
     await r.tap(r.l.roleChain);
-    await r.tap('Rantai Oval Plastik');
+    await r.tap('Rantai Besi / Extender Chain (4-Link)');
     await r.tap(r.l.swapChain);
     expect(find.text(r.l.rejectShort(4, 5)), findsOneWidget);
     expect(r.composition, same(before));
+  });
+
+  testWidgets('rincian harga mengagregasi ring charm 6 mm dan 10 mm', (
+    t,
+  ) async {
+    final r = await AppRobot.start(t);
+    final notifier = r.container.read(composerProvider.notifier);
+    for (var i = 0; i < 2; i++) {
+      notifier.useProduct(mini, 'silver');
+    }
+    notifier.useProduct('charm-lichera-letter-k', 'lichera-mystic-veil');
+    await t.pumpAndSettle();
+    expect(r.total, 2950 + 2 * (400 + 80) + 5000 + 100);
+    await r.push('/racik');
+    expect(find.text('Rp 9.010'), findsOneWidget);
+    await r.tap(r.l.viewDetails);
+    expect(find.text(r.l.charmRingAggregate('6 mm', 2)), findsOneWidget);
+    expect(find.text(r.l.charmRingAggregate('10 mm', 1)), findsOneWidget);
   });
 
   testWidgets('mengetuk ilustrasi memilih bagian', (t) async {
@@ -207,8 +226,8 @@ void main() {
     expect(find.text('Bahasa'), findsNothing);
     expect(r.composition, same(before));
     await r.push('/racik');
-    expect(find.text('Rp 4.120'), findsOneWidget);
-    expect(find.text('3/8 slots'), findsOneWidget);
+    expect(find.text('Rp 4.390'), findsOneWidget);
+    expect(find.text('3/14 slots'), findsOneWidget);
   });
 
   for (final delete in [false, true]) {
@@ -281,9 +300,9 @@ void main() {
     final r = await AppRobot.start(t);
     final before = r.composition;
     await r.go('/katalog');
-    await r.tapOn(find.bySemanticsLabel('Emas'));
+    await r.tapOn(find.bySemanticsLabel('Gold'));
     await r.tap(r.l.useInDesign);
-    expect(r.composition.connector.colorId, 'emas');
+    expect(r.composition.connector.colorId, 'gold');
     expect(r.composition.base, before.base);
     expect(
       r.total,

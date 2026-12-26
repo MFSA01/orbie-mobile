@@ -50,7 +50,7 @@ class PriceSection extends ConsumerWidget {
                             if (starterIds.contains(p.id))
                               InfoChip(l10n.starter, accent: true),
                             if (p.slotCount > 0)
-                              InfoChip(l10n.charmSlots(p.slotCount)),
+                              InfoChip(l10n.charmSlots(p.charmCapacity)),
                           ],
                         ),
                       ),

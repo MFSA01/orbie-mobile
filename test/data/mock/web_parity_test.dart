@@ -43,19 +43,19 @@ void main() {
     expect(inside(base, find.text('Hitam')), findsOneWidget);
     expect(inside(base, find.text(r.l.starter)), findsOneWidget);
     expect(
-      inside(base, find.textContaining('Zinc alloy · 41')),
+      inside(base, find.textContaining('Zinc Alloy · 41')),
       findsOneWidget,
     );
 
     final chain = card('chain-01-metal-extender-70mm');
-    expect(inside(chain, find.text('8 slot charm')), findsOneWidget);
+    expect(inside(chain, find.text('14 slot charm')), findsOneWidget);
     expect(inside(chain, find.text(r.l.starter)), findsOneWidget);
     await t.ensureVisible(chain);
     await t.pumpAndSettle();
     final label = t
         .getSemantics(inside(chain, find.byType(ExcludeSemantics)).first)
         .label;
-    for (final part in ['3 warna', '8 slot charm', 'Starter']) {
+    for (final part in ['3 warna', '14 slot charm', 'Starter']) {
       expect(label, contains(part));
     }
 
@@ -71,7 +71,7 @@ void main() {
     await r.go('/katalog');
     final cards = find.byType(ProductCard);
     final n = cards.evaluate().length;
-    expect(n, 9);
+    expect(n, 14);
     for (var i = 0; i + 1 < n; i += 2) {
       expect(t.getSize(cards.at(i)).height, t.getSize(cards.at(i + 1)).height);
     }
@@ -87,9 +87,9 @@ void main() {
     await r.settle();
     final section = find.byType(PriceSection);
     final total = formatRupiah(catalog.rules.total(catalog.starter));
-    expect(total, 'Rp 2.920');
+    expect(total, 'Rp 2.950');
     expect(inside(section, find.text(total)), findsOneWidget);
-    expect(inside(section, find.text(r.l.slotsFilled(0, 8))), findsOneWidget);
+    expect(inside(section, find.text(r.l.slotsFilled(0, 14))), findsOneWidget);
   });
 
   testWidgets('Racik sekarang di rincian harga menjaga racikan', (t) async {
@@ -111,17 +111,28 @@ void main() {
 
     await r.tapOn(inside(roles, find.text(r.l.roleChain)));
     expect(
-      inside(roles, find.text(r.l.roleChainBody('4, 6, atau 8'))),
+      inside(
+        roles,
+        find.text(
+          r.l.roleChainBody(
+            r.l.localeName == 'id' ? '4, 8, atau 14' : '4, 8, or 14',
+          ),
+        ),
+      ),
       findsOneWidget,
     );
     await r.tap(r.l.viewInCatalog);
     expect(filter(), ProductRole.chain);
-    expect(find.byType(ProductCard), findsNWidgets(3));
+    expect(find.byType(ProductCard), findsNWidgets(4));
 
     await r.go('/');
     await r.tapOn(inside(roles, find.text(r.l.roleConnector)));
     await r.tap(r.l.viewInCatalog);
     expect(filter(), isNull);
+    await r.go('/katalog');
+    expect(find.byType(JumpRingCard), findsOneWidget);
+    expect(find.text('Jump Ring 10 mm'), findsOneWidget);
+    expect(find.text('Jump Ring 6 mm'), findsNothing);
     final ring = t.getRect(find.byType(JumpRingCard));
     expect(ring.top, inInclusiveRange(0, 500));
     expect(
@@ -139,14 +150,14 @@ void main() {
     await r.push('/racik');
     for (final tab in [r.l.roleBase, r.l.roleChain, r.l.roleCharm]) {
       await r.tap(tab);
-      expect(find.text(r.l.connectorColor('Abu-abu')), findsOneWidget);
+      expect(find.text(r.l.connectorColor('Silver')), findsOneWidget);
     }
     await r.tap(r.l.change);
     expect(r.composer.selectedInstanceId, InstanceIds.connector);
     expect(find.text(r.l.remove), findsNothing);
-    await r.tap('Emas');
-    expect(r.composition.connector.colorId, 'emas');
-    expect(find.text(r.l.connectorColor('Emas')), findsOneWidget);
+    await r.tap('Gold');
+    expect(r.composition.connector.colorId, 'gold');
+    expect(find.text(r.l.connectorColor('Gold')), findsOneWidget);
   });
 
   for (final size in const [Size(360, 640), Size(390, 844)]) {

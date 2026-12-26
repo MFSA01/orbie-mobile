@@ -1,0 +1,2662 @@
+{
+  "fixtureIdentity": {
+    "artifactId": "REAL-ASSETS-V1",
+    "starterId": "bag-charm-real-asset-starter",
+    "fixtureVersion": "2.4.0",
+    "designSchemaVersion": 3,
+    "catalogId": "real-assets-v1",
+    "catalogVersion": "1.4.0",
+    "catalogDisplayName": "Real Assets Catalog v1",
+    "referenceOnlyNotice": true,
+    "pricingSimulationOnly": true
+  },
+  "coordinateSystem": {
+    "sourceUnit": "mm",
+    "sceneUnit": "scene-units",
+    "mmToSceneScale": 0.01,
+    "upAxis": "Y",
+    "quaternionOrder": [
+      "x",
+      "y",
+      "z",
+      "w"
+    ],
+    "anchorStrategy": "manifest-first-with-optional-glb-node-validation",
+    "anchorCalibrationStatus": "DIGITAL_MESH_CALIBRATED"
+  },
+  "assetIntegrity": {
+    "hashAlgorithm": "SHA-256",
+    "manifestSha256": "PENDING_COMPUTE_AT_WP1_STAGING",
+    "starterPayloadSha256": "6b4d026f56a717b2bb40d4c69c374c5691467aa5f33fd02dba2f3f2c1a65acbe",
+    "glbFiles": [
+      {
+        "productId": "base-01-star-ring",
+        "glbPath": "assets/glb/Base_01.glb",
+        "sha256": "PENDING_COMPUTE_AT_WP1_STAGING",
+        "optimizationGateRequired": false
+      },
+      {
+        "productId": "base-02-round-spring-ring",
+        "glbPath": "assets/glb/Base_02.glb",
+        "sha256": "PENDING_COMPUTE_AT_WP1_STAGING",
+        "optimizationGateRequired": false
+      },
+      {
+        "productId": "base-03-heart-carabiner",
+        "glbPath": "assets/glb/Base_03.glb",
+        "sha256": "PENDING_COMPUTE_AT_WP1_STAGING",
+        "optimizationGateRequired": false
+      },
+      {
+        "productId": "connector-01-jump-ring-10mm",
+        "glbPath": "assets/glb/Connector_01_10mm.glb",
+        "sha256": "PENDING_COMPUTE_AT_WP1_STAGING",
+        "optimizationGateRequired": false
+      },
+      {
+        "productId": "chain-01-metal-extender-50mm",
+        "glbPath": "assets/glb/Chain_01_Link.glb",
+        "sha256": "PENDING_COMPUTE_AT_WP1_STAGING",
+        "optimizationGateRequired": false
+      },
+      {
+        "productId": "chain-01-metal-extender-70mm",
+        "glbPath": "assets/glb/Chain_01_Link.glb",
+        "sha256": "PENDING_COMPUTE_AT_WP1_STAGING",
+        "optimizationGateRequired": false
+      },
+      {
+        "productId": "chain-02-plastic-oval",
+        "glbPath": "assets/glb/Chain_02_Link.glb",
+        "sha256": "PENDING_COMPUTE_AT_WP1_STAGING",
+        "optimizationGateRequired": false
+      },
+      {
+        "productId": "charm-01-double-starburst",
+        "glbPath": "assets/glb/Charm_01.glb",
+        "sha256": "PENDING_COMPUTE_AT_WP1_STAGING",
+        "optimizationGateRequired": false
+      },
+      {
+        "productId": "charm-02-crescent-moon-star",
+        "glbPath": "assets/glb/Charm_02.glb",
+        "sha256": "PENDING_COMPUTE_AT_WP1_STAGING",
+        "optimizationGateRequired": false
+      },
+      {
+        "productId": "charm-03-mini-star",
+        "glbPath": "assets/glb/Charm_03.glb",
+        "sha256": "PENDING_COMPUTE_AT_WP1_STAGING",
+        "optimizationGateRequired": false
+      },
+      {
+        "productId": "connector-01-jump-ring-6mm",
+        "glbPath": "assets/glb/Connector_01_6mm.glb",
+        "sha256": "PENDING_COMPUTE_AT_WP1_STAGING",
+        "optimizationGateRequired": false
+      },
+      {
+        "productId": "base-04-lobster-clasp",
+        "glbPath": "assets/glb/Base_04_LobsterClasp.glb",
+        "sha256": "PENDING_COMPUTE_AT_WP1_STAGING",
+        "optimizationGateRequired": false
+      },
+      {
+        "productId": "connector-02-figure-8",
+        "glbPath": "assets/glb/Connector_02_Figure8.glb",
+        "sha256": "PENDING_COMPUTE_AT_WP1_STAGING",
+        "optimizationGateRequired": false
+      },
+      {
+        "productId": "connector-03-split-ring",
+        "glbPath": "assets/glb/Connector_03_SplitRing.glb",
+        "sha256": "PENDING_COMPUTE_AT_WP1_STAGING",
+        "optimizationGateRequired": false
+      },
+      {
+        "productId": "charm-lichera-letter-k",
+        "glbPath": "assets/glb/Charm_04_Lichera_K_MysticVeil.glb",
+        "sha256": "PENDING_COMPUTE_AT_WP1_STAGING",
+        "optimizationGateRequired": false
+      },
+      {
+        "productId": "charm-lichera-letter-k",
+        "glbPath": "assets/glb/Charm_04_Lichera_K_VioletAllure.glb",
+        "sha256": "PENDING_COMPUTE_AT_WP1_STAGING",
+        "optimizationGateRequired": false
+      },
+      {
+        "productId": "charm-lichera-letter-o",
+        "glbPath": "assets/glb/Charm_04_Lichera_O_DreamyCloud.glb",
+        "sha256": "PENDING_COMPUTE_AT_WP1_STAGING",
+        "optimizationGateRequired": false
+      },
+      {
+        "productId": "charm-lichera-letter-f",
+        "glbPath": "assets/glb/Charm_04_Lichera_F_DarkGalaxy.glb",
+        "sha256": "PENDING_COMPUTE_AT_WP1_STAGING",
+        "optimizationGateRequired": false
+      },
+      {
+        "productId": "chain-01-metal-extender-4link",
+        "glbPath": "assets/glb/Chain_01_Link.glb",
+        "sha256": "PENDING_COMPUTE_AT_WP1_STAGING",
+        "optimizationGateRequired": false
+      }
+    ]
+  },
+  "digitalCompatibilityRules": [
+    {
+      "id": "RING_TO_RING",
+      "parentConnectorType": "ring",
+      "childConnectorType": "ring",
+      "allowed": true
+    },
+    {
+      "id": "RING_TO_BAIL",
+      "parentConnectorType": "ring",
+      "childConnectorType": "bail",
+      "allowed": true
+    }
+  ],
+  "digitalDecorativePlacementPolicy": {
+    "slotCapacitySource": "active-chain-manifest-anchors",
+    "decorativeProductIds": [
+      "charm-01-double-starburst",
+      "charm-02-crescent-moon-star",
+      "charm-03-mini-star",
+      "charm-lichera-letter-k",
+      "charm-lichera-letter-o",
+      "charm-lichera-letter-f"
+    ],
+    "decorativeSideAnchorId": "top-bail",
+    "connectorRuleId": "RING_TO_BAIL",
+    "selectionPolicy": "first-available-ascending",
+    "maxActiveDecorativeAttachmentsPerAnchor": 1,
+    "defaultAttachmentRotationOffset": [
+      0,
+      0,
+      0,
+      1
+    ],
+    "physicalCapacityClaim": false
+  },
+  "expectedInitialCounts": {
+    "structuralInstances": 5,
+    "structuralAttachments": 4,
+    "decorativeInstances": 1,
+    "totalCatalogProducts": 18
+  },
+  "products": [
+    {
+      "id": "base-01-star-ring",
+      "nameEn": "Star Split Ring Base",
+      "nameId": "Base Ring Bintang",
+      "role": "base",
+      "selectable": true,
+      "glbPath": "assets/glb/Base_01.glb",
+      "dimensionsMm": {
+        "height": 35,
+        "width": 30,
+        "thickness": 3
+      },
+      "material": "Zinc Alloy",
+      "unitPriceIdr": 1500,
+      "defaultColorId": "hitam",
+      "allowedColors": [
+        {
+          "colorId": "hitam",
+          "labelId": "Hitam",
+          "labelEn": "Black",
+          "hex": "#1E1F24",
+          "metalness": 0.15,
+          "roughness": 0.25
+        },
+        {
+          "colorId": "putih",
+          "labelId": "Putih",
+          "labelEn": "White",
+          "hex": "#F4F5F7",
+          "metalness": 0.12,
+          "roughness": 0.24
+        },
+        {
+          "colorId": "merah",
+          "labelId": "Merah",
+          "labelEn": "Red",
+          "hex": "#D92B3A",
+          "metalness": 0.15,
+          "roughness": 0.25
+        },
+        {
+          "colorId": "pink",
+          "labelId": "Pink",
+          "labelEn": "Pink",
+          "hex": "#F48FB1",
+          "metalness": 0.15,
+          "roughness": 0.25
+        },
+        {
+          "colorId": "kuning",
+          "labelId": "Kuning",
+          "labelEn": "Yellow",
+          "hex": "#F7C948",
+          "metalness": 0.15,
+          "roughness": 0.25
+        }
+      ],
+      "anchors": [
+        {
+          "id": "lower-eye",
+          "anchorRole": "structural",
+          "connectorType": "ring",
+          "position": [
+            0,
+            -0.086709,
+            0
+          ],
+          "rotation": [
+            0,
+            0.3826834323650898,
+            0,
+            0.9238795325112867
+          ],
+          "optionalGlbNodeName": "anchor_lower_eye"
+        }
+      ]
+    },
+    {
+      "id": "base-02-round-spring-ring",
+      "nameEn": "Round Spring Ring Base",
+      "nameId": "Base Ring Kait Bulat",
+      "role": "base",
+      "selectable": true,
+      "glbPath": "assets/glb/Base_02.glb",
+      "dimensionsMm": {
+        "outerDiameter": 23.5,
+        "innerDiameter": 16.5,
+        "thickness": 3
+      },
+      "material": "Zinc Alloy",
+      "unitPriceIdr": 1300,
+      "defaultColorId": "hitam",
+      "allowedColors": [
+        {
+          "colorId": "hitam",
+          "labelId": "Hitam",
+          "labelEn": "Black",
+          "hex": "#1E1F24",
+          "metalness": 0.15,
+          "roughness": 0.25
+        },
+        {
+          "colorId": "putih",
+          "labelId": "Putih",
+          "labelEn": "White",
+          "hex": "#F4F5F7",
+          "metalness": 0.12,
+          "roughness": 0.24
+        },
+        {
+          "colorId": "merah",
+          "labelId": "Merah",
+          "labelEn": "Red",
+          "hex": "#D92B3A",
+          "metalness": 0.15,
+          "roughness": 0.25
+        },
+        {
+          "colorId": "pink",
+          "labelId": "Pink",
+          "labelEn": "Pink",
+          "hex": "#F48FB1",
+          "metalness": 0.15,
+          "roughness": 0.25
+        },
+        {
+          "colorId": "kuning",
+          "labelId": "Kuning",
+          "labelEn": "Yellow",
+          "hex": "#F7C948",
+          "metalness": 0.15,
+          "roughness": 0.25
+        },
+        {
+          "colorId": "hijau",
+          "labelId": "Hijau",
+          "labelEn": "Green",
+          "hex": "#34A853",
+          "metalness": 0.15,
+          "roughness": 0.25
+        },
+        {
+          "colorId": "emas",
+          "labelId": "Emas",
+          "labelEn": "Gold",
+          "hex": "#D4AF37",
+          "metalness": 0.9,
+          "roughness": 0.2
+        }
+      ],
+      "anchors": [
+        {
+          "id": "lower-eye",
+          "anchorRole": "structural",
+          "connectorType": "ring",
+          "position": [
+            0,
+            -0.08293,
+            0
+          ],
+          "rotation": [
+            0,
+            0.3826834323650898,
+            0,
+            0.9238795325112867
+          ],
+          "optionalGlbNodeName": "anchor_lower_eye"
+        }
+      ]
+    },
+    {
+      "id": "base-03-heart-carabiner",
+      "nameEn": "Heart Carabiner Base",
+      "nameId": "Base Carabiner Hati",
+      "role": "base",
+      "selectable": true,
+      "glbPath": "assets/glb/Base_03.glb",
+      "dimensionsMm": {
+        "height": 41,
+        "width": 44,
+        "wireThickness": 4.6,
+        "estimatedWeightG": 5
+      },
+      "material": "Zinc Alloy",
+      "unitPriceIdr": 2500,
+      "defaultColorId": "hitam",
+      "allowedColors": [
+        {
+          "colorId": "hitam",
+          "labelId": "Hitam",
+          "labelEn": "Black",
+          "hex": "#1E1F24",
+          "metalness": 0.15,
+          "roughness": 0.25
+        },
+        {
+          "colorId": "putih",
+          "labelId": "Putih",
+          "labelEn": "White",
+          "hex": "#F4F5F7",
+          "metalness": 0.12,
+          "roughness": 0.24
+        },
+        {
+          "colorId": "merah",
+          "labelId": "Merah",
+          "labelEn": "Red",
+          "hex": "#D92B3A",
+          "metalness": 0.15,
+          "roughness": 0.25
+        },
+        {
+          "colorId": "pink",
+          "labelId": "Pink",
+          "labelEn": "Pink",
+          "hex": "#F48FB1",
+          "metalness": 0.15,
+          "roughness": 0.25
+        },
+        {
+          "colorId": "kuning",
+          "labelId": "Kuning",
+          "labelEn": "Yellow",
+          "hex": "#F7C948",
+          "metalness": 0.15,
+          "roughness": 0.25
+        },
+        {
+          "colorId": "hijau",
+          "labelId": "Hijau",
+          "labelEn": "Green",
+          "hex": "#34A853",
+          "metalness": 0.15,
+          "roughness": 0.25
+        },
+        {
+          "colorId": "emas",
+          "labelId": "Emas",
+          "labelEn": "Gold",
+          "hex": "#D4AF37",
+          "metalness": 0.9,
+          "roughness": 0.2
+        },
+        {
+          "colorId": "ungu",
+          "labelId": "Ungu",
+          "labelEn": "Purple",
+          "hex": "#8E63CE",
+          "metalness": 0.15,
+          "roughness": 0.25
+        },
+        {
+          "colorId": "birel",
+          "labelId": "Birel",
+          "labelEn": "Electric Blue",
+          "hex": "#1E56F0",
+          "metalness": 0.15,
+          "roughness": 0.25
+        },
+        {
+          "colorId": "coklat",
+          "labelId": "Coklat",
+          "labelEn": "Brown",
+          "hex": "#7B4B2A",
+          "metalness": 0.15,
+          "roughness": 0.28
+        }
+      ],
+      "anchors": [
+        {
+          "id": "lower-eye",
+          "anchorRole": "structural",
+          "connectorType": "ring",
+          "position": [
+            0,
+            -0.161764,
+            0
+          ],
+          "rotation": [
+            0,
+            0.5372996083468239,
+            0,
+            0.8433914458128857
+          ],
+          "optionalGlbNodeName": "anchor_lower_eye"
+        }
+      ]
+    },
+    {
+      "id": "connector-01-jump-ring-10mm",
+      "nameEn": "Jump Ring 10 mm",
+      "nameId": "Jump Ring 10 mm",
+      "role": "connector",
+      "selectable": true,
+      "glbPath": "assets/glb/Connector_01_10mm.glb",
+      "dimensionsMm": {
+        "outerDiameter": 10,
+        "innerDiameter": 8.2,
+        "wireThickness": 0.9
+      },
+      "material": "metal",
+      "unitPriceIdr": 100,
+      "defaultColorId": "silver",
+      "allowedColors": [
+        {
+          "colorId": "silver",
+          "labelId": "Silver",
+          "labelEn": "Silver",
+          "hex": "#D8DDE6",
+          "metalness": 0.92,
+          "roughness": 0.18
+        },
+        {
+          "colorId": "gold",
+          "labelId": "Gold",
+          "labelEn": "Gold",
+          "hex": "#D4AF37",
+          "metalness": 0.92,
+          "roughness": 0.18
+        },
+        {
+          "colorId": "putih",
+          "labelId": "Putih",
+          "labelEn": "White",
+          "hex": "#FFFFFF",
+          "metalness": 0,
+          "roughness": 0.55
+        }
+      ],
+      "anchors": [
+        {
+          "id": "inner",
+          "anchorRole": "structural",
+          "connectorType": "ring",
+          "position": [
+            0,
+            0.040999999999999995,
+            0
+          ],
+          "rotation": [
+            0,
+            0,
+            0.0,
+            1.0
+          ],
+          "optionalGlbNodeName": "anchor_inner"
+        },
+        {
+          "id": "outer",
+          "anchorRole": "structural",
+          "connectorType": "ring",
+          "position": [
+            -0.0205,
+            -0.035507041555,
+            0
+          ],
+          "rotation": [
+            0,
+            0,
+            0.0,
+            1.0
+          ],
+          "optionalGlbNodeName": "anchor_outer"
+        },
+        {
+          "id": "outer-2",
+          "anchorRole": "structural",
+          "connectorType": "ring",
+          "position": [
+            0.0205,
+            -0.035507041555,
+            0
+          ],
+          "rotation": [
+            0,
+            0,
+            0.0,
+            1.0
+          ],
+          "optionalGlbNodeName": "anchor_outer_2"
+        }
+      ]
+    },
+    {
+      "id": "chain-01-metal-extender-50mm",
+      "nameEn": "Metal Extender Chain (50 mm)",
+      "nameId": "Rantai Besi / Extender Chain (50 mm)",
+      "role": "chain",
+      "selectable": true,
+      "glbPath": "assets/glb/Chain_01_Link.glb",
+      "dimensionsMm": {
+        "length": 50,
+        "linkLength": 5.5,
+        "linkWidth": 3.5
+      },
+      "material": "Besi",
+      "unitPriceIdr": 350,
+      "defaultColorId": "silver",
+      "allowedColors": [
+        {
+          "colorId": "silver",
+          "labelId": "Silver",
+          "labelEn": "Silver",
+          "hex": "#D8DDE6",
+          "metalness": 0.92,
+          "roughness": 0.18
+        },
+        {
+          "colorId": "gold",
+          "labelId": "Gold",
+          "labelEn": "Gold",
+          "hex": "#D4AF37",
+          "metalness": 0.92,
+          "roughness": 0.18
+        },
+        {
+          "colorId": "rose-gold",
+          "labelId": "Rose Gold",
+          "labelEn": "Rose Gold",
+          "hex": "#D99B8C",
+          "metalness": 0.9,
+          "roughness": 0.2
+        }
+      ],
+      "anchors": [
+        {
+          "id": "top-end",
+          "anchorRole": "structural",
+          "connectorType": "ring",
+          "position": [
+            0,
+            0.246612145,
+            0
+          ],
+          "rotation": [
+            0,
+            -0.17364817766693033,
+            0,
+            0.984807753012208
+          ],
+          "optionalGlbNodeName": "anchor_top_end"
+        },
+        {
+          "id": "link-01",
+          "anchorRole": "decorative-slot",
+          "connectorType": "ring",
+          "position": [
+            0.014,
+            0.222500144503,
+            -0.0
+          ],
+          "rotation": [
+            0,
+            0,
+            0,
+            1
+          ],
+          "optionalGlbNodeName": "link-01"
+        },
+        {
+          "id": "link-02",
+          "anchorRole": "decorative-slot",
+          "connectorType": "ring",
+          "position": [
+            -0.011606526016,
+            0.188269353041,
+            0.007828700649
+          ],
+          "rotation": [
+            0,
+            0,
+            0,
+            1
+          ],
+          "optionalGlbNodeName": "link-02"
+        },
+        {
+          "id": "link-03",
+          "anchorRole": "decorative-slot",
+          "connectorType": "ring",
+          "position": [
+            0.014,
+            0.154038561579,
+            -0.0
+          ],
+          "rotation": [
+            0,
+            0,
+            0,
+            1
+          ],
+          "optionalGlbNodeName": "link-03"
+        },
+        {
+          "id": "link-04",
+          "anchorRole": "decorative-slot",
+          "connectorType": "ring",
+          "position": [
+            -0.011606526016,
+            0.119807770117,
+            0.007828700649
+          ],
+          "rotation": [
+            0,
+            0,
+            0,
+            1
+          ],
+          "optionalGlbNodeName": "link-04"
+        },
+        {
+          "id": "link-05",
+          "anchorRole": "decorative-slot",
+          "connectorType": "ring",
+          "position": [
+            0.014,
+            0.085576978655,
+            -0.0
+          ],
+          "rotation": [
+            0,
+            0,
+            0,
+            1
+          ],
+          "optionalGlbNodeName": "link-05"
+        },
+        {
+          "id": "link-06",
+          "anchorRole": "decorative-slot",
+          "connectorType": "ring",
+          "position": [
+            -0.011606526016,
+            0.051346187193,
+            0.007828700649
+          ],
+          "rotation": [
+            0,
+            0,
+            0,
+            1
+          ],
+          "optionalGlbNodeName": "link-06"
+        },
+        {
+          "id": "link-07",
+          "anchorRole": "decorative-slot",
+          "connectorType": "ring",
+          "position": [
+            0.014,
+            0.017115395731,
+            -0.0
+          ],
+          "rotation": [
+            0,
+            0,
+            0,
+            1
+          ],
+          "optionalGlbNodeName": "link-07"
+        },
+        {
+          "id": "link-08",
+          "anchorRole": "decorative-slot",
+          "connectorType": "ring",
+          "position": [
+            -0.011606526016,
+            -0.017115395731,
+            0.007828700649
+          ],
+          "rotation": [
+            0,
+            0,
+            0,
+            1
+          ],
+          "optionalGlbNodeName": "link-08"
+        },
+        {
+          "id": "link-09",
+          "anchorRole": "decorative-slot",
+          "connectorType": "ring",
+          "position": [
+            0.014,
+            -0.051346187193,
+            -0.0
+          ],
+          "rotation": [
+            0,
+            0,
+            0,
+            1
+          ],
+          "optionalGlbNodeName": "link-09"
+        },
+        {
+          "id": "link-10",
+          "anchorRole": "decorative-slot",
+          "connectorType": "ring",
+          "position": [
+            -0.011606526016,
+            -0.085576978655,
+            0.007828700649
+          ],
+          "rotation": [
+            0,
+            0,
+            0,
+            1
+          ],
+          "optionalGlbNodeName": "link-10"
+        },
+        {
+          "id": "link-11",
+          "anchorRole": "decorative-slot",
+          "connectorType": "ring",
+          "position": [
+            0.014,
+            -0.119807770117,
+            -0.0
+          ],
+          "rotation": [
+            0,
+            0,
+            0,
+            1
+          ],
+          "optionalGlbNodeName": "link-11"
+        },
+        {
+          "id": "link-12",
+          "anchorRole": "decorative-slot",
+          "connectorType": "ring",
+          "position": [
+            -0.011606526016,
+            -0.154038561579,
+            0.007828700649
+          ],
+          "rotation": [
+            0,
+            0,
+            0,
+            1
+          ],
+          "optionalGlbNodeName": "link-12"
+        },
+        {
+          "id": "link-13",
+          "anchorRole": "decorative-slot",
+          "connectorType": "ring",
+          "position": [
+            0.014,
+            -0.188269353041,
+            -0.0
+          ],
+          "rotation": [
+            0,
+            0,
+            0,
+            1
+          ],
+          "optionalGlbNodeName": "link-13"
+        },
+        {
+          "id": "link-14",
+          "anchorRole": "decorative-slot",
+          "connectorType": "ring",
+          "position": [
+            -0.011606526016,
+            -0.222500144503,
+            0.007828700649
+          ],
+          "rotation": [
+            0,
+            0,
+            0,
+            1
+          ],
+          "optionalGlbNodeName": "link-14"
+        },
+        {
+          "id": "bottom-end",
+          "anchorRole": "structural",
+          "connectorType": "ring",
+          "position": [
+            0,
+            -0.246757145,
+            0
+          ],
+          "rotation": [
+            0,
+            0.636078220277764,
+            0,
+            0.77162458338772
+          ],
+          "optionalGlbNodeName": "anchor_bottom_end"
+        }
+      ],
+      "chainLinks": {
+        "pitch": 0.034230791462,
+        "evenLinkYawDegrees": 34,
+        "links": [
+          {
+            "id": "link-01",
+            "slotAnchorIds": [
+              "link-01"
+            ]
+          },
+          {
+            "id": "link-02",
+            "slotAnchorIds": [
+              "link-02"
+            ]
+          },
+          {
+            "id": "link-03",
+            "slotAnchorIds": [
+              "link-03"
+            ]
+          },
+          {
+            "id": "link-04",
+            "slotAnchorIds": [
+              "link-04"
+            ]
+          },
+          {
+            "id": "link-05",
+            "slotAnchorIds": [
+              "link-05"
+            ]
+          },
+          {
+            "id": "link-06",
+            "slotAnchorIds": [
+              "link-06"
+            ]
+          },
+          {
+            "id": "link-07",
+            "slotAnchorIds": [
+              "link-07"
+            ]
+          },
+          {
+            "id": "link-08",
+            "slotAnchorIds": [
+              "link-08"
+            ]
+          },
+          {
+            "id": "link-09",
+            "slotAnchorIds": [
+              "link-09"
+            ]
+          },
+          {
+            "id": "link-10",
+            "slotAnchorIds": [
+              "link-10"
+            ]
+          },
+          {
+            "id": "link-11",
+            "slotAnchorIds": [
+              "link-11"
+            ]
+          },
+          {
+            "id": "link-12",
+            "slotAnchorIds": [
+              "link-12"
+            ]
+          },
+          {
+            "id": "link-13",
+            "slotAnchorIds": [
+              "link-13"
+            ]
+          },
+          {
+            "id": "link-14",
+            "slotAnchorIds": [
+              "link-14"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "chain-01-metal-extender-70mm",
+      "nameEn": "Metal Extender Chain (70 mm)",
+      "nameId": "Rantai Besi / Extender Chain (70 mm)",
+      "role": "chain",
+      "selectable": true,
+      "glbPath": "assets/glb/Chain_01_Link.glb",
+      "dimensionsMm": {
+        "length": 70,
+        "linkLength": 5.5,
+        "linkWidth": 3.5
+      },
+      "material": "Besi",
+      "unitPriceIdr": 350,
+      "defaultColorId": "silver",
+      "allowedColors": [
+        {
+          "colorId": "silver",
+          "labelId": "Silver",
+          "labelEn": "Silver",
+          "hex": "#D8DDE6",
+          "metalness": 0.92,
+          "roughness": 0.18
+        },
+        {
+          "colorId": "gold",
+          "labelId": "Gold",
+          "labelEn": "Gold",
+          "hex": "#D4AF37",
+          "metalness": 0.92,
+          "roughness": 0.18
+        },
+        {
+          "colorId": "rose-gold",
+          "labelId": "Rose Gold",
+          "labelEn": "Rose Gold",
+          "hex": "#D99B8C",
+          "metalness": 0.9,
+          "roughness": 0.2
+        }
+      ],
+      "anchors": [
+        {
+          "id": "top-end",
+          "anchorRole": "structural",
+          "connectorType": "ring",
+          "position": [
+            0,
+            0.346612145,
+            0
+          ],
+          "rotation": [
+            0,
+            -0.17364817766693033,
+            0,
+            0.984807753012208
+          ],
+          "optionalGlbNodeName": "anchor_top_end"
+        },
+        {
+          "id": "link-01",
+          "anchorRole": "decorative-slot",
+          "connectorType": "ring",
+          "position": [
+            0.014,
+            0.322500144501,
+            -0.0
+          ],
+          "rotation": [
+            0,
+            0,
+            0,
+            1
+          ],
+          "optionalGlbNodeName": "link-01"
+        },
+        {
+          "id": "link-02",
+          "anchorRole": "decorative-slot",
+          "connectorType": "ring",
+          "position": [
+            -0.011606526016,
+            0.286666795112,
+            0.007828700649
+          ],
+          "rotation": [
+            0,
+            0,
+            0,
+            1
+          ],
+          "optionalGlbNodeName": "link-02"
+        },
+        {
+          "id": "link-03",
+          "anchorRole": "decorative-slot",
+          "connectorType": "ring",
+          "position": [
+            0.014,
+            0.250833445723,
+            -0.0
+          ],
+          "rotation": [
+            0,
+            0,
+            0,
+            1
+          ],
+          "optionalGlbNodeName": "link-03"
+        },
+        {
+          "id": "link-04",
+          "anchorRole": "decorative-slot",
+          "connectorType": "ring",
+          "position": [
+            -0.011606526016,
+            0.215000096334,
+            0.007828700649
+          ],
+          "rotation": [
+            0,
+            0,
+            0,
+            1
+          ],
+          "optionalGlbNodeName": "link-04"
+        },
+        {
+          "id": "link-05",
+          "anchorRole": "decorative-slot",
+          "connectorType": "ring",
+          "position": [
+            0.014,
+            0.179166746945,
+            -0.0
+          ],
+          "rotation": [
+            0,
+            0,
+            0,
+            1
+          ],
+          "optionalGlbNodeName": "link-05"
+        },
+        {
+          "id": "link-06",
+          "anchorRole": "decorative-slot",
+          "connectorType": "ring",
+          "position": [
+            -0.011606526016,
+            0.143333397556,
+            0.007828700649
+          ],
+          "rotation": [
+            0,
+            0,
+            0,
+            1
+          ],
+          "optionalGlbNodeName": "link-06"
+        },
+        {
+          "id": "link-07",
+          "anchorRole": "decorative-slot",
+          "connectorType": "ring",
+          "position": [
+            0.014,
+            0.107500048167,
+            -0.0
+          ],
+          "rotation": [
+            0,
+            0,
+            0,
+            1
+          ],
+          "optionalGlbNodeName": "link-07"
+        },
+        {
+          "id": "link-08",
+          "anchorRole": "decorative-slot",
+          "connectorType": "ring",
+          "position": [
+            -0.011606526016,
+            0.071666698778,
+            0.007828700649
+          ],
+          "rotation": [
+            0,
+            0,
+            0,
+            1
+          ],
+          "optionalGlbNodeName": "link-08"
+        },
+        {
+          "id": "link-09",
+          "anchorRole": "decorative-slot",
+          "connectorType": "ring",
+          "position": [
+            0.014,
+            0.035833349389,
+            -0.0
+          ],
+          "rotation": [
+            0,
+            0,
+            0,
+            1
+          ],
+          "optionalGlbNodeName": "link-09"
+        },
+        {
+          "id": "link-10",
+          "anchorRole": "decorative-slot",
+          "connectorType": "ring",
+          "position": [
+            -0.011606526016,
+            0.0,
+            0.007828700649
+          ],
+          "rotation": [
+            0,
+            0,
+            0,
+            1
+          ],
+          "optionalGlbNodeName": "link-10"
+        },
+        {
+          "id": "link-11",
+          "anchorRole": "decorative-slot",
+          "connectorType": "ring",
+          "position": [
+            0.014,
+            -0.035833349389,
+            -0.0
+          ],
+          "rotation": [
+            0,
+            0,
+            0,
+            1
+          ],
+          "optionalGlbNodeName": "link-11"
+        },
+        {
+          "id": "link-12",
+          "anchorRole": "decorative-slot",
+          "connectorType": "ring",
+          "position": [
+            -0.011606526016,
+            -0.071666698778,
+            0.007828700649
+          ],
+          "rotation": [
+            0,
+            0,
+            0,
+            1
+          ],
+          "optionalGlbNodeName": "link-12"
+        },
+        {
+          "id": "link-13",
+          "anchorRole": "decorative-slot",
+          "connectorType": "ring",
+          "position": [
+            0.014,
+            -0.107500048167,
+            -0.0
+          ],
+          "rotation": [
+            0,
+            0,
+            0,
+            1
+          ],
+          "optionalGlbNodeName": "link-13"
+        },
+        {
+          "id": "link-14",
+          "anchorRole": "decorative-slot",
+          "connectorType": "ring",
+          "position": [
+            -0.011606526016,
+            -0.143333397556,
+            0.007828700649
+          ],
+          "rotation": [
+            0,
+            0,
+            0,
+            1
+          ],
+          "optionalGlbNodeName": "link-14"
+        },
+        {
+          "id": "link-15",
+          "anchorRole": "decorative-slot",
+          "connectorType": "ring",
+          "position": [
+            0.014,
+            -0.179166746945,
+            -0.0
+          ],
+          "rotation": [
+            0,
+            0,
+            0,
+            1
+          ],
+          "optionalGlbNodeName": "link-15"
+        },
+        {
+          "id": "link-16",
+          "anchorRole": "decorative-slot",
+          "connectorType": "ring",
+          "position": [
+            -0.011606526016,
+            -0.215000096334,
+            0.007828700649
+          ],
+          "rotation": [
+            0,
+            0,
+            0,
+            1
+          ],
+          "optionalGlbNodeName": "link-16"
+        },
+        {
+          "id": "link-17",
+          "anchorRole": "decorative-slot",
+          "connectorType": "ring",
+          "position": [
+            0.014,
+            -0.250833445723,
+            -0.0
+          ],
+          "rotation": [
+            0,
+            0,
+            0,
+            1
+          ],
+          "optionalGlbNodeName": "link-17"
+        },
+        {
+          "id": "link-18",
+          "anchorRole": "decorative-slot",
+          "connectorType": "ring",
+          "position": [
+            -0.011606526016,
+            -0.286666795112,
+            0.007828700649
+          ],
+          "rotation": [
+            0,
+            0,
+            0,
+            1
+          ],
+          "optionalGlbNodeName": "link-18"
+        },
+        {
+          "id": "link-19",
+          "anchorRole": "decorative-slot",
+          "connectorType": "ring",
+          "position": [
+            0.014,
+            -0.322500144501,
+            -0.0
+          ],
+          "rotation": [
+            0,
+            0,
+            0,
+            1
+          ],
+          "optionalGlbNodeName": "link-19"
+        },
+        {
+          "id": "bottom-end",
+          "anchorRole": "structural",
+          "connectorType": "ring",
+          "position": [
+            0,
+            -0.346757145,
+            0
+          ],
+          "rotation": [
+            0,
+            0.3826834323650898,
+            0,
+            0.9238795325112867
+          ],
+          "optionalGlbNodeName": "anchor_bottom_end"
+        }
+      ],
+      "chainLinks": {
+        "pitch": 0.035833349389,
+        "evenLinkYawDegrees": 34,
+        "links": [
+          {
+            "id": "link-01",
+            "slotAnchorIds": [
+              "link-01"
+            ]
+          },
+          {
+            "id": "link-02",
+            "slotAnchorIds": [
+              "link-02"
+            ]
+          },
+          {
+            "id": "link-03",
+            "slotAnchorIds": [
+              "link-03"
+            ]
+          },
+          {
+            "id": "link-04",
+            "slotAnchorIds": [
+              "link-04"
+            ]
+          },
+          {
+            "id": "link-05",
+            "slotAnchorIds": [
+              "link-05"
+            ]
+          },
+          {
+            "id": "link-06",
+            "slotAnchorIds": [
+              "link-06"
+            ]
+          },
+          {
+            "id": "link-07",
+            "slotAnchorIds": [
+              "link-07"
+            ]
+          },
+          {
+            "id": "link-08",
+            "slotAnchorIds": [
+              "link-08"
+            ]
+          },
+          {
+            "id": "link-09",
+            "slotAnchorIds": [
+              "link-09"
+            ]
+          },
+          {
+            "id": "link-10",
+            "slotAnchorIds": [
+              "link-10"
+            ]
+          },
+          {
+            "id": "link-11",
+            "slotAnchorIds": [
+              "link-11"
+            ]
+          },
+          {
+            "id": "link-12",
+            "slotAnchorIds": [
+              "link-12"
+            ]
+          },
+          {
+            "id": "link-13",
+            "slotAnchorIds": [
+              "link-13"
+            ]
+          },
+          {
+            "id": "link-14",
+            "slotAnchorIds": [
+              "link-14"
+            ]
+          },
+          {
+            "id": "link-15",
+            "slotAnchorIds": [
+              "link-15"
+            ]
+          },
+          {
+            "id": "link-16",
+            "slotAnchorIds": [
+              "link-16"
+            ]
+          },
+          {
+            "id": "link-17",
+            "slotAnchorIds": [
+              "link-17"
+            ]
+          },
+          {
+            "id": "link-18",
+            "slotAnchorIds": [
+              "link-18"
+            ]
+          },
+          {
+            "id": "link-19",
+            "slotAnchorIds": [
+              "link-19"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "chain-02-plastic-oval",
+      "nameEn": "Plastic Oval Link Chain (4-Link)",
+      "nameId": "Rantai Oval Plastik (4-Link)",
+      "role": "chain",
+      "selectable": true,
+      "glbPath": "assets/glb/Chain_02_Link.glb",
+      "dimensionsMm": {
+        "length": 25,
+        "linkWidth": 7,
+        "thickness": 1.5,
+        "visualLinkCount": 4
+      },
+      "material": "Plastik ABS",
+      "unitPriceIdr": 450,
+      "defaultColorId": "putih",
+      "allowedColors": [
+        {
+          "colorId": "hitam",
+          "labelId": "Hitam",
+          "labelEn": "Black",
+          "hex": "#22242A",
+          "metalness": 0.0,
+          "roughness": 0.3
+        },
+        {
+          "colorId": "putih",
+          "labelId": "Putih",
+          "labelEn": "White",
+          "hex": "#F5F6FA",
+          "metalness": 0.0,
+          "roughness": 0.28
+        },
+        {
+          "colorId": "merah",
+          "labelId": "Merah",
+          "labelEn": "Red",
+          "hex": "#E03140",
+          "metalness": 0.0,
+          "roughness": 0.3
+        },
+        {
+          "colorId": "pink",
+          "labelId": "Pink",
+          "labelEn": "Pink",
+          "hex": "#FF8EC7",
+          "metalness": 0.0,
+          "roughness": 0.3
+        },
+        {
+          "colorId": "kuning",
+          "labelId": "Kuning",
+          "labelEn": "Yellow",
+          "hex": "#FFD24C",
+          "metalness": 0.0,
+          "roughness": 0.3
+        }
+      ],
+      "anchors": [
+        {
+          "id": "top-end",
+          "anchorRole": "structural",
+          "connectorType": "ring",
+          "position": [
+            0,
+            0.113101005,
+            0
+          ],
+          "rotation": [
+            0,
+            0.3826834323650898,
+            0,
+            0.9238795325112867
+          ],
+          "optionalGlbNodeName": "anchor_top_end"
+        },
+        {
+          "id": "link-01-left",
+          "anchorRole": "decorative-slot",
+          "connectorType": "ring",
+          "position": [
+            -0.0275,
+            0.078000005334,
+            0.0
+          ],
+          "rotation": [
+            0,
+            0,
+            0,
+            1
+          ],
+          "optionalGlbNodeName": "link-01-left"
+        },
+        {
+          "id": "link-01-right",
+          "anchorRole": "decorative-slot",
+          "connectorType": "ring",
+          "position": [
+            0.0275,
+            0.078000005334,
+            -0.0
+          ],
+          "rotation": [
+            0,
+            0,
+            0,
+            1
+          ],
+          "optionalGlbNodeName": "link-01-right"
+        },
+        {
+          "id": "link-02-left",
+          "anchorRole": "decorative-slot",
+          "connectorType": "ring",
+          "position": [
+            -0.0,
+            0.026000001778,
+            0.0275
+          ],
+          "rotation": [
+            0,
+            0,
+            0,
+            1
+          ],
+          "optionalGlbNodeName": "link-02-left"
+        },
+        {
+          "id": "link-02-right",
+          "anchorRole": "decorative-slot",
+          "connectorType": "ring",
+          "position": [
+            0.0,
+            0.026000001778,
+            -0.0275
+          ],
+          "rotation": [
+            0,
+            0,
+            0,
+            1
+          ],
+          "optionalGlbNodeName": "link-02-right"
+        },
+        {
+          "id": "link-03-left",
+          "anchorRole": "decorative-slot",
+          "connectorType": "ring",
+          "position": [
+            -0.0275,
+            -0.026000001778,
+            0.0
+          ],
+          "rotation": [
+            0,
+            0,
+            0,
+            1
+          ],
+          "optionalGlbNodeName": "link-03-left"
+        },
+        {
+          "id": "link-03-right",
+          "anchorRole": "decorative-slot",
+          "connectorType": "ring",
+          "position": [
+            0.0275,
+            -0.026000001778,
+            -0.0
+          ],
+          "rotation": [
+            0,
+            0,
+            0,
+            1
+          ],
+          "optionalGlbNodeName": "link-03-right"
+        },
+        {
+          "id": "link-04-left",
+          "anchorRole": "decorative-slot",
+          "connectorType": "ring",
+          "position": [
+            -0.0,
+            -0.078000005334,
+            0.0275
+          ],
+          "rotation": [
+            0,
+            0,
+            0,
+            1
+          ],
+          "optionalGlbNodeName": "link-04-left"
+        },
+        {
+          "id": "link-04-right",
+          "anchorRole": "decorative-slot",
+          "connectorType": "ring",
+          "position": [
+            0.0,
+            -0.078000005334,
+            -0.0275
+          ],
+          "rotation": [
+            0,
+            0,
+            0,
+            1
+          ],
+          "optionalGlbNodeName": "link-04-right"
+        },
+        {
+          "id": "bottom-end",
+          "anchorRole": "structural",
+          "connectorType": "ring",
+          "position": [
+            0,
+            -0.113136005,
+            0
+          ],
+          "rotation": [
+            0,
+            0.3826834323650898,
+            0,
+            0.9238795325112867
+          ],
+          "optionalGlbNodeName": "anchor_bottom_end"
+        }
+      ],
+      "chainLinks": {
+        "pitch": 0.052000003556,
+        "evenLinkYawDegrees": 90,
+        "links": [
+          {
+            "id": "link-01",
+            "slotAnchorIds": [
+              "link-01-left",
+              "link-01-right"
+            ]
+          },
+          {
+            "id": "link-02",
+            "slotAnchorIds": [
+              "link-02-left",
+              "link-02-right"
+            ]
+          },
+          {
+            "id": "link-03",
+            "slotAnchorIds": [
+              "link-03-left",
+              "link-03-right"
+            ]
+          },
+          {
+            "id": "link-04",
+            "slotAnchorIds": [
+              "link-04-left",
+              "link-04-right"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "charm-01-double-starburst",
+      "nameEn": "Double Starburst Charm",
+      "nameId": "Charm Bintang Kilau Ganda",
+      "role": "charm",
+      "selectable": true,
+      "glbPath": "assets/glb/Charm_01.glb",
+      "dimensionsMm": {
+        "height": 35,
+        "width": 12
+      },
+      "material": "Besi / Zinc Alloy",
+      "unitPriceIdr": 900,
+      "defaultColorId": "silver",
+      "allowedColors": [
+        {
+          "colorId": "silver",
+          "labelId": "Silver",
+          "labelEn": "Silver",
+          "hex": "#DCE1EA",
+          "metalness": 0.92,
+          "roughness": 0.18
+        }
+      ],
+      "anchors": [
+        {
+          "id": "top-bail",
+          "anchorRole": "decorative",
+          "connectorType": "bail",
+          "position": [
+            0,
+            0.18,
+            0
+          ],
+          "rotation": [
+            0,
+            0,
+            0,
+            1
+          ],
+          "optionalGlbNodeName": "anchor_top_bail"
+        }
+      ]
+    },
+    {
+      "id": "charm-02-crescent-moon-star",
+      "nameEn": "Crescent Moon & Star Charm",
+      "nameId": "Charm Bulan Sabit & Bintang",
+      "role": "charm",
+      "selectable": true,
+      "glbPath": "assets/glb/Charm_02.glb",
+      "dimensionsMm": {
+        "height": 20,
+        "width": 16
+      },
+      "material": "Besi / Zinc Alloy",
+      "unitPriceIdr": 600,
+      "defaultColorId": "silver",
+      "allowedColors": [
+        {
+          "colorId": "silver",
+          "labelId": "Silver",
+          "labelEn": "Silver",
+          "hex": "#DCE1EA",
+          "metalness": 0.92,
+          "roughness": 0.18
+        }
+      ],
+      "anchors": [
+        {
+          "id": "top-bail",
+          "anchorRole": "decorative",
+          "connectorType": "bail",
+          "position": [
+            0.010505372,
+            0.094,
+            0
+          ],
+          "rotation": [
+            0,
+            0,
+            0,
+            1
+          ],
+          "optionalGlbNodeName": "anchor_top_bail"
+        }
+      ]
+    },
+    {
+      "id": "charm-03-mini-star",
+      "nameEn": "Mini Star Charm",
+      "nameId": "Charm Bintang Mini",
+      "role": "charm",
+      "selectable": true,
+      "glbPath": "assets/glb/Charm_03.glb",
+      "dimensionsMm": {
+        "height": 12,
+        "width": 9
+      },
+      "material": "Besi / Zinc Alloy",
+      "unitPriceIdr": 400,
+      "defaultColorId": "silver",
+      "allowedColors": [
+        {
+          "colorId": "silver",
+          "labelId": "Silver",
+          "labelEn": "Silver",
+          "hex": "#DCE1EA",
+          "metalness": 0.92,
+          "roughness": 0.18
+        }
+      ],
+      "anchors": [
+        {
+          "id": "top-bail",
+          "anchorRole": "decorative",
+          "connectorType": "bail",
+          "position": [
+            0,
+            0.038,
+            0
+          ],
+          "rotation": [
+            0,
+            0,
+            0,
+            1
+          ],
+          "optionalGlbNodeName": "anchor_top_bail"
+        }
+      ]
+    },
+    {
+      "id": "connector-01-jump-ring-6mm",
+      "nameEn": "Jump Ring 6 mm",
+      "nameId": "Jump Ring 6 mm",
+      "role": "connector",
+      "selectable": true,
+      "glbPath": "assets/glb/Connector_01_6mm.glb",
+      "dimensionsMm": {
+        "outerDiameter": 6,
+        "innerDiameter": 4.4,
+        "wireThickness": 0.8
+      },
+      "material": "metal",
+      "unitPriceIdr": 80,
+      "defaultColorId": "silver",
+      "allowedColors": [
+        {
+          "colorId": "silver",
+          "labelId": "Silver",
+          "labelEn": "Silver",
+          "hex": "#D8DDE6",
+          "metalness": 0.92,
+          "roughness": 0.18
+        },
+        {
+          "colorId": "gold",
+          "labelId": "Gold",
+          "labelEn": "Gold",
+          "hex": "#D4AF37",
+          "metalness": 0.92,
+          "roughness": 0.18
+        },
+        {
+          "colorId": "putih",
+          "labelId": "Putih",
+          "labelEn": "White",
+          "hex": "#FFFFFF",
+          "metalness": 0,
+          "roughness": 0.55
+        }
+      ],
+      "anchors": [
+        {
+          "id": "inner",
+          "anchorRole": "structural",
+          "connectorType": "ring",
+          "position": [
+            0,
+            0.022000000000000002,
+            0
+          ],
+          "rotation": [
+            0,
+            0,
+            0.0,
+            1.0
+          ],
+          "optionalGlbNodeName": "anchor_inner"
+        },
+        {
+          "id": "outer",
+          "anchorRole": "structural",
+          "connectorType": "ring",
+          "position": [
+            0,
+            -0.022000000000000002,
+            0
+          ],
+          "rotation": [
+            0,
+            0,
+            0.0,
+            1.0
+          ],
+          "optionalGlbNodeName": "anchor_outer"
+        }
+      ]
+    },
+    {
+      "id": "base-04-lobster-clasp",
+      "nameEn": "Lobster Clasp",
+      "nameId": "Lobster Clasp",
+      "role": "base",
+      "selectable": true,
+      "glbPath": "assets/glb/Base_04_LobsterClasp.glb",
+      "dimensionsMm": {
+        "height": 35,
+        "width": 22,
+        "thickness": 3.1
+      },
+      "material": "metal",
+      "unitPriceIdr": 1500,
+      "defaultColorId": "silver",
+      "allowedColors": [
+        {
+          "colorId": "silver",
+          "labelId": "Silver",
+          "labelEn": "Silver",
+          "hex": "#D8DDE6",
+          "metalness": 0.92,
+          "roughness": 0.18
+        },
+        {
+          "colorId": "gold",
+          "labelId": "Gold",
+          "labelEn": "Gold",
+          "hex": "#D4AF37",
+          "metalness": 0.92,
+          "roughness": 0.18
+        },
+        {
+          "colorId": "putih",
+          "labelId": "Putih",
+          "labelEn": "White",
+          "hex": "#FFFFFF",
+          "metalness": 0,
+          "roughness": 0.55
+        }
+      ],
+      "anchors": [
+        {
+          "id": "lower-eye",
+          "anchorRole": "structural",
+          "connectorType": "ring",
+          "position": [
+            0.004,
+            -0.1604,
+            0
+          ],
+          "rotation": [
+            0,
+            0.7071067811865476,
+            0,
+            0.7071067811865476
+          ],
+          "optionalGlbNodeName": "anchor_lower_eye"
+        }
+      ]
+    },
+    {
+      "id": "connector-02-figure-8",
+      "nameEn": "Figure-8",
+      "nameId": "Figure-8",
+      "role": "connector",
+      "selectable": true,
+      "glbPath": "assets/glb/Connector_02_Figure8.glb",
+      "dimensionsMm": {
+        "height": 19,
+        "width": 8,
+        "thickness": 4.4
+      },
+      "material": "metal",
+      "unitPriceIdr": 500,
+      "defaultColorId": "silver",
+      "allowedColors": [
+        {
+          "colorId": "silver",
+          "labelId": "Silver",
+          "labelEn": "Silver",
+          "hex": "#D8DDE6",
+          "metalness": 0.92,
+          "roughness": 0.18
+        },
+        {
+          "colorId": "gold",
+          "labelId": "Gold",
+          "labelEn": "Gold",
+          "hex": "#D4AF37",
+          "metalness": 0.92,
+          "roughness": 0.18
+        },
+        {
+          "colorId": "putih",
+          "labelId": "Putih",
+          "labelEn": "White",
+          "hex": "#FFFFFF",
+          "metalness": 0,
+          "roughness": 0.55
+        }
+      ],
+      "anchors": [
+        {
+          "id": "inner",
+          "anchorRole": "structural",
+          "connectorType": "ring",
+          "position": [
+            0,
+            0.07794,
+            0
+          ],
+          "rotation": [
+            0,
+            0,
+            0.0,
+            1.0
+          ],
+          "optionalGlbNodeName": "anchor_inner"
+        },
+        {
+          "id": "outer",
+          "anchorRole": "structural",
+          "connectorType": "ring",
+          "position": [
+            0,
+            -0.07794,
+            0
+          ],
+          "rotation": [
+            0,
+            0,
+            0.0,
+            1.0
+          ],
+          "optionalGlbNodeName": "anchor_outer"
+        }
+      ]
+    },
+    {
+      "id": "connector-03-split-ring",
+      "nameEn": "Flat Split Ring",
+      "nameId": "Flat Split Ring",
+      "role": "connector",
+      "selectable": true,
+      "glbPath": "assets/glb/Connector_03_SplitRing.glb",
+      "dimensionsMm": {
+        "outerDiameter": 30,
+        "innerDiameter": 26,
+        "thickness": 2
+      },
+      "material": "metal",
+      "unitPriceIdr": 1000,
+      "defaultColorId": "silver",
+      "allowedColors": [
+        {
+          "colorId": "silver",
+          "labelId": "Silver",
+          "labelEn": "Silver",
+          "hex": "#D8DDE6",
+          "metalness": 0.92,
+          "roughness": 0.18
+        },
+        {
+          "colorId": "gold",
+          "labelId": "Gold",
+          "labelEn": "Gold",
+          "hex": "#D4AF37",
+          "metalness": 0.92,
+          "roughness": 0.18
+        },
+        {
+          "colorId": "putih",
+          "labelId": "Putih",
+          "labelEn": "White",
+          "hex": "#FFFFFF",
+          "metalness": 0,
+          "roughness": 0.55
+        }
+      ],
+      "anchors": [
+        {
+          "id": "inner",
+          "anchorRole": "structural",
+          "connectorType": "ring",
+          "position": [
+            0,
+            0.13,
+            0
+          ],
+          "rotation": [
+            0,
+            0,
+            0.0,
+            1.0
+          ],
+          "optionalGlbNodeName": "anchor_inner"
+        },
+        {
+          "id": "lower-eye",
+          "anchorRole": "structural",
+          "connectorType": "ring",
+          "position": [
+            0,
+            -0.13,
+            0
+          ],
+          "rotation": [
+            0,
+            0,
+            0.0,
+            1.0
+          ],
+          "optionalGlbNodeName": "anchor_lower_eye"
+        },
+        {
+          "id": "left-eye",
+          "anchorRole": "structural",
+          "connectorType": "ring",
+          "position": [
+            -0.13,
+            0,
+            0
+          ],
+          "rotation": [
+            0,
+            0,
+            -0.7071067811865475,
+            0.7071067811865476
+          ],
+          "optionalGlbNodeName": "anchor_left_eye"
+        },
+        {
+          "id": "right-eye",
+          "anchorRole": "structural",
+          "connectorType": "ring",
+          "position": [
+            0.13,
+            0,
+            0
+          ],
+          "rotation": [
+            0,
+            0,
+            0.7071067811865475,
+            0.7071067811865476
+          ],
+          "optionalGlbNodeName": "anchor_right_eye"
+        }
+      ],
+      "allowedRoles": [
+        "connector",
+        "base"
+      ]
+    },
+    {
+      "id": "charm-lichera-letter-k",
+      "nameEn": "LICHÉRA K",
+      "nameId": "LICHÉRA K",
+      "role": "charm",
+      "selectable": true,
+      "glbPath": "assets/glb/Charm_04_Lichera_K_MysticVeil.glb",
+      "dimensionsMm": {
+        "width": 40,
+        "height": 44.55,
+        "thickness": 10
+      },
+      "material": "resin",
+      "unitPriceIdr": 5000,
+      "defaultColorId": "lichera-mystic-veil",
+      "allowedColors": [
+        {
+          "colorId": "lichera-mystic-veil",
+          "labelId": "Mystic Veil",
+          "labelEn": "Mystic Veil",
+          "hex": "#FFFFFF",
+          "metalness": 0,
+          "roughness": 0.1
+        },
+        {
+          "colorId": "lichera-violet-allure",
+          "labelId": "Violet Allure",
+          "labelEn": "Violet Allure",
+          "hex": "#FFFFFF",
+          "metalness": 0,
+          "roughness": 0.1
+        }
+      ],
+      "anchors": [
+        {
+          "id": "top-bail",
+          "anchorRole": "decorative",
+          "connectorType": "bail",
+          "position": [
+            -0.145,
+            0.222,
+            0
+          ],
+          "rotation": [
+            0,
+            0,
+            0.0,
+            1.0
+          ],
+          "optionalGlbNodeName": "anchor_top_bail"
+        }
+      ],
+      "variantPaths": {
+        "lichera-mystic-veil": "assets/glb/Charm_04_Lichera_K_MysticVeil.glb",
+        "lichera-violet-allure": "assets/glb/Charm_04_Lichera_K_VioletAllure.glb"
+      }
+    },
+    {
+      "id": "charm-lichera-letter-o",
+      "nameEn": "LICHÉRA O",
+      "nameId": "LICHÉRA O",
+      "role": "charm",
+      "selectable": true,
+      "glbPath": "assets/glb/Charm_04_Lichera_O_DreamyCloud.glb",
+      "dimensionsMm": {
+        "width": 40,
+        "height": 44.55,
+        "thickness": 10
+      },
+      "material": "resin",
+      "unitPriceIdr": 5000,
+      "defaultColorId": "lichera-dreamy-cloud",
+      "allowedColors": [
+        {
+          "colorId": "lichera-dreamy-cloud",
+          "labelId": "Dreamy Cloud",
+          "labelEn": "Dreamy Cloud",
+          "hex": "#FFFFFF",
+          "metalness": 0,
+          "roughness": 0.1
+        }
+      ],
+      "anchors": [
+        {
+          "id": "top-bail",
+          "anchorRole": "decorative",
+          "connectorType": "bail",
+          "position": [
+            0,
+            0.222,
+            0
+          ],
+          "rotation": [
+            0,
+            0,
+            0.0,
+            1.0
+          ],
+          "optionalGlbNodeName": "anchor_top_bail"
+        }
+      ],
+      "variantPaths": {
+        "lichera-dreamy-cloud": "assets/glb/Charm_04_Lichera_O_DreamyCloud.glb"
+      }
+    },
+    {
+      "id": "charm-lichera-letter-f",
+      "nameEn": "LICHÉRA F",
+      "nameId": "LICHÉRA F",
+      "role": "charm",
+      "selectable": true,
+      "glbPath": "assets/glb/Charm_04_Lichera_F_DarkGalaxy.glb",
+      "dimensionsMm": {
+        "width": 32,
+        "height": 44.55,
+        "thickness": 10
+      },
+      "material": "resin",
+      "unitPriceIdr": 5000,
+      "defaultColorId": "lichera-dark-galaxy",
+      "allowedColors": [
+        {
+          "colorId": "lichera-dark-galaxy",
+          "labelId": "Dark Galaxy",
+          "labelEn": "Dark Galaxy",
+          "hex": "#FFFFFF",
+          "metalness": 0,
+          "roughness": 0.1
+        }
+      ],
+      "anchors": [
+        {
+          "id": "top-bail",
+          "anchorRole": "decorative",
+          "connectorType": "bail",
+          "position": [
+            0,
+            0.222,
+            0
+          ],
+          "rotation": [
+            0,
+            0,
+            0.0,
+            1.0
+          ],
+          "optionalGlbNodeName": "anchor_top_bail"
+        }
+      ],
+      "variantPaths": {
+        "lichera-dark-galaxy": "assets/glb/Charm_04_Lichera_F_DarkGalaxy.glb"
+      }
+    },
+    {
+      "id": "chain-01-metal-extender-4link",
+      "nameEn": "Metal Extender Chain (4-Link)",
+      "nameId": "Rantai Besi / Extender Chain (4-Link)",
+      "role": "chain",
+      "selectable": true,
+      "glbPath": "assets/glb/Chain_01_Link.glb",
+      "dimensionsMm": {
+        "length": 16.249975915900002,
+        "linkLength": 5.5,
+        "linkWidth": 3.5
+      },
+      "material": "Besi",
+      "unitPriceIdr": 350,
+      "defaultColorId": "silver",
+      "allowedColors": [
+        {
+          "colorId": "silver",
+          "labelId": "Silver",
+          "labelEn": "Silver",
+          "hex": "#D8DDE6",
+          "metalness": 0.92,
+          "roughness": 0.18
+        },
+        {
+          "colorId": "gold",
+          "labelId": "Gold",
+          "labelEn": "Gold",
+          "hex": "#D4AF37",
+          "metalness": 0.92,
+          "roughness": 0.18
+        },
+        {
+          "colorId": "rose-gold",
+          "labelId": "Rose Gold",
+          "labelEn": "Rose Gold",
+          "hex": "#D99B8C",
+          "metalness": 0.9,
+          "roughness": 0.2
+        }
+      ],
+      "anchors": [
+        {
+          "id": "top-end",
+          "anchorRole": "structural",
+          "connectorType": "ring",
+          "position": [
+            0,
+            0.07786202458249997,
+            0
+          ],
+          "rotation": [
+            0,
+            -0.17364817766693033,
+            0,
+            0.984807753012208
+          ],
+          "optionalGlbNodeName": "anchor_top_end"
+        },
+        {
+          "id": "link-01",
+          "anchorRole": "decorative-slot",
+          "connectorType": "ring",
+          "position": [
+            0.014,
+            0.05375002408349999,
+            -0.0
+          ],
+          "rotation": [
+            0,
+            0,
+            0,
+            1
+          ],
+          "optionalGlbNodeName": "link-01"
+        },
+        {
+          "id": "link-02",
+          "anchorRole": "decorative-slot",
+          "connectorType": "ring",
+          "position": [
+            -0.011606526016,
+            0.01791667469449998,
+            0.007828700649
+          ],
+          "rotation": [
+            0,
+            0,
+            0,
+            1
+          ],
+          "optionalGlbNodeName": "link-02"
+        },
+        {
+          "id": "link-03",
+          "anchorRole": "decorative-slot",
+          "connectorType": "ring",
+          "position": [
+            0.014,
+            -0.017916674694500034,
+            -0.0
+          ],
+          "rotation": [
+            0,
+            0,
+            0,
+            1
+          ],
+          "optionalGlbNodeName": "link-03"
+        },
+        {
+          "id": "link-04",
+          "anchorRole": "decorative-slot",
+          "connectorType": "ring",
+          "position": [
+            -0.011606526016,
+            -0.05375002408350002,
+            0.007828700649
+          ],
+          "rotation": [
+            0,
+            0,
+            0,
+            1
+          ],
+          "optionalGlbNodeName": "link-04"
+        },
+        {
+          "id": "bottom-end",
+          "anchorRole": "structural",
+          "connectorType": "ring",
+          "position": [
+            0,
+            -0.07800702458249997,
+            0
+          ],
+          "rotation": [
+            0,
+            0.636078220277764,
+            0,
+            0.77162458338772
+          ],
+          "optionalGlbNodeName": "anchor_bottom_end"
+        }
+      ],
+      "chainLinks": {
+        "pitch": 0.035833349389,
+        "evenLinkYawDegrees": 34,
+        "links": [
+          {
+            "id": "link-01",
+            "slotAnchorIds": [
+              "link-01"
+            ]
+          },
+          {
+            "id": "link-02",
+            "slotAnchorIds": [
+              "link-02"
+            ]
+          },
+          {
+            "id": "link-03",
+            "slotAnchorIds": [
+              "link-03"
+            ]
+          },
+          {
+            "id": "link-04",
+            "slotAnchorIds": [
+              "link-04"
+            ]
+          }
+        ]
+      }
+    }
+  ],
+  "initialSavedDesignV3": {
+    "designSchemaVersion": 3,
+    "starterId": "bag-charm-real-asset-starter",
+    "fixtureVersion": "2.4.0",
+    "catalogId": "real-assets-v1",
+    "catalogVersion": "1.4.0",
+    "instances": [
+      {
+        "id": "instance-base",
+        "productId": "base-04-lobster-clasp",
+        "colorId": "gold"
+      },
+      {
+        "id": "instance-connector-top",
+        "productId": "connector-01-jump-ring-10mm",
+        "colorId": "gold"
+      },
+      {
+        "id": "instance-split-ring",
+        "productId": "connector-03-split-ring",
+        "colorId": "gold"
+      },
+      {
+        "id": "instance-figure-8",
+        "productId": "connector-02-figure-8",
+        "colorId": "gold"
+      },
+      {
+        "id": "instance-connector-charm",
+        "productId": "connector-01-jump-ring-6mm",
+        "colorId": "gold"
+      },
+      {
+        "id": "instance-charm-starter",
+        "productId": "charm-lichera-letter-f",
+        "colorId": "lichera-dark-galaxy"
+      }
+    ],
+    "attachments": [
+      {
+        "parentInstance": "instance-base",
+        "parentAnchor": "lower-eye",
+        "childInstance": "instance-connector-top",
+        "childAnchor": "inner",
+        "rotationOffset": [
+          0,
+          0,
+          0,
+          1
+        ]
+      },
+      {
+        "parentInstance": "instance-connector-top",
+        "parentAnchor": "outer",
+        "childInstance": "instance-split-ring",
+        "childAnchor": "inner",
+        "rotationOffset": [
+          0,
+          0,
+          0,
+          1
+        ]
+      },
+      {
+        "parentInstance": "instance-connector-top",
+        "parentAnchor": "outer-2",
+        "childInstance": "instance-figure-8",
+        "childAnchor": "inner",
+        "rotationOffset": [
+          0,
+          0,
+          0,
+          1
+        ]
+      },
+      {
+        "parentInstance": "instance-split-ring",
+        "parentAnchor": "lower-eye",
+        "childInstance": "instance-connector-charm",
+        "childAnchor": "inner",
+        "rotationOffset": [
+          0,
+          0,
+          0,
+          1
+        ]
+      },
+      {
+        "parentInstance": "instance-connector-charm",
+        "parentAnchor": "outer",
+        "childInstance": "instance-charm-starter",
+        "childAnchor": "top-bail",
+        "rotationOffset": [
+          0,
+          0,
+          0,
+          1
+        ]
+      }
+    ]
+  }
+}

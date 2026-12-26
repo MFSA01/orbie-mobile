@@ -31,6 +31,8 @@ class SavedDesignCodec {
       childAnchor: 'top-end',
     ),
   };
+  static final _charmId = RegExp(r'^instance-charm-([1-9]\d*)$');
+  static final _ringId = RegExp(r'^instance-ring-([1-9]\d*)$');
 
   SavedDesignV3 encode(Composition c) =>
       SavedDesignV3(identity: identity, composition: c);
@@ -66,6 +68,7 @@ class SavedDesignCodec {
   Map<String, DesignInstance>? _instances(Object? raw) {
     if (raw is! List) return null;
     final result = <String, DesignInstance>{};
+    var charms = 0;
     for (final i in raw) {
       if (!_hasKeys(i, const {'id', 'productId', 'colorId'})) return null;
       final {'id': id, 'productId': productId, 'colorId': colorId} = i as Map;
@@ -76,8 +79,12 @@ class SavedDesignCodec {
       if (p == null ||
           result.containsKey(id) ||
           !p.allowsColor(colorId) ||
-          p.role != (_structural[id] ?? ProductRole.charm)) {
+          !_validId(id, p, productId)) {
         return null;
+      }
+      if (p.role == ProductRole.charm) {
+        charms++;
+        if (charms > CatalogProduct.maxCharmInstances) return null;
       }
       result[id] = DesignInstance(
         id: id,
@@ -85,7 +92,23 @@ class SavedDesignCodec {
         colorId: colorId,
       );
     }
-    return _structural.keys.every(result.containsKey) ? result : null;
+    return _structural.keys.every(result.containsKey) &&
+            result.length == _structural.length + charms * 2
+        ? result
+        : null;
+  }
+
+  bool _validId(String id, CatalogProduct product, String productId) {
+    final structuralRole = _structural[id];
+    if (structuralRole != null) {
+      if (product.role != structuralRole) return false;
+      return id != InstanceIds.connector || productId == CatalogIds.topRing;
+    }
+    final charm = _charmId.firstMatch(id);
+    if (charm != null) return product.role == ProductRole.charm;
+    final ring = _ringId.firstMatch(id);
+    if (ring != null) return product.role == ProductRole.connector;
+    return false;
   }
 
   List<DesignAttachment>? _attachments(
@@ -93,12 +116,15 @@ class SavedDesignCodec {
     Map<String, DesignInstance> instances,
   ) {
     if (raw is! List || raw.length != instances.length - 1) return null;
-    final anchors = rules
-        .product(instances[InstanceIds.chain]!.productId)!
-        .slotAnchors;
+    final chain = rules.product(instances[InstanceIds.chain]!.productId)!;
+    final anchors = rules.capacityAnchors(chain);
     final children = <String>{};
     final usedAnchors = <String>{};
+    final occupied = <String>{};
+    final ringLink = <String, DesignAttachment>{};
+    final charmLink = <String, DesignAttachment>{};
     final result = <DesignAttachment>[];
+
     for (final a in raw) {
       if (!_hasKeys(a, const {
         'parentInstance',
@@ -121,8 +147,11 @@ class SavedDesignCodec {
           child is! String ||
           childAnchor is! String ||
           !_isIdentity(rotation) ||
+          !instances.containsKey(parent) ||
           !instances.containsKey(child) ||
-          !children.add(child)) {
+          !children.add(child) ||
+          !occupied.add('$parent/$parentAnchor') ||
+          !occupied.add('$child/$childAnchor')) {
         return null;
       }
       final link = DesignAttachment(
@@ -133,13 +162,52 @@ class SavedDesignCodec {
       );
       if (_structural.containsKey(child)) {
         if (_structuralLinks[child] != link) return null;
-      } else if (parent != InstanceIds.chain ||
-          childAnchor != 'top-bail' ||
-          !anchors.contains(parentAnchor) ||
-          !usedAnchors.add(parentAnchor)) {
+      } else if (_ringId.hasMatch(child)) {
+        if (parent != InstanceIds.chain ||
+            childAnchor != 'inner' ||
+            !anchors.contains(parentAnchor) ||
+            !usedAnchors.add(parentAnchor)) {
+          return null;
+        }
+        ringLink[child] = link;
+      } else if (_charmId.hasMatch(child)) {
+        if (!_ringId.hasMatch(parent) ||
+            parentAnchor != 'outer' ||
+            childAnchor != 'top-bail') {
+          return null;
+        }
+        charmLink[child] = link;
+      } else {
         return null;
       }
       result.add(link);
+    }
+
+    if (!anchors.toSet().containsAll(usedAnchors) ||
+        ringLink.length != charmLink.length) {
+      return null;
+    }
+    final connectorColor = instances[InstanceIds.connector]!.colorId;
+    for (final entry in charmLink.entries) {
+      final charmInstance = instances[entry.key]!;
+      final ringInstance = instances[entry.value.parentInstance];
+      if (ringInstance == null) return null;
+      final ringAttachment = ringLink[ringInstance.id];
+      if (ringAttachment == null) return null;
+      final charmSuffix = _charmId.firstMatch(charmInstance.id)!.group(1);
+      final ringSuffix = _ringId.firstMatch(ringInstance.id)!.group(1);
+      if (charmSuffix != ringSuffix) return null;
+
+      final charmProduct = rules.product(charmInstance.productId)!;
+      final ringProduct = rules.product(ringInstance.productId)!;
+      final expectedRing = rules.charmRingFor(charmProduct);
+      if (expectedRing == null || expectedRing.id != ringProduct.id) {
+        return null;
+      }
+      if (!ringProduct.allowsColor(ringInstance.colorId) ||
+          ringInstance.colorId != connectorColor) {
+        return null;
+      }
     }
     return result;
   }

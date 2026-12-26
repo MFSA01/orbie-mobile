@@ -145,13 +145,15 @@ class AppLocalizationsEn extends AppLocalizations {
   String get how1Title => 'Pick a base';
 
   @override
-  String get how1Body => 'The base hooks onto your bag. There are 3 shapes.';
+  String get how1Body =>
+      'The base hooks onto your bag. Pick a shape and color that match.';
 
   @override
   String get how2Title => 'Add a chain and charms';
 
   @override
-  String get how2Body => 'One chain holds 4, 6, or 8 charms.';
+  String get how2Body =>
+      'One chain holds up to 14 charms, depending on its length.';
 
   @override
   String get how3Title => 'Save your design';
@@ -201,12 +203,12 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String catalogBody(int n) {
-    return 'There are $n components and 1 jump ring. Tap a component to see its colors and size.';
+    return 'There are $n components and an automatic jump ring. Tap a component to see its colors and size.';
   }
 
   @override
   String get ringBody =>
-      'Connects the base and the chain. It is added to every design automatically, so you only pick its color.';
+      'This card is the 10 mm ring for the base-to-chain link. A 6 mm charm ring is added automatically and follows its color; LICHÉRA charms use a 10 mm ring.';
 
   @override
   String get filterAll => 'All';
@@ -682,7 +684,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get roleConnectorBody =>
-      'Links the base and the chain, added automatically';
+      'Links the base and the chain; charm rings follow its color automatically';
 
   @override
   String roleChainBody(String slots) {
@@ -723,6 +725,11 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String connectorColor(String color) {
     return 'Jump Ring: $color';
+  }
+
+  @override
+  String charmRingAggregate(String size, int count) {
+    return 'Charm ring $size ×$count';
   }
 
   @override

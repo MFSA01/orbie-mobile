@@ -105,10 +105,10 @@ class _CatalogScreenState extends ConsumerState<CatalogScreen> {
             ),
           ],
           if (filter == null)
-            for (final (i, p)
-                in catalog.byRole(ProductRole.connector).indexed) ...[
+            if (catalog.rules.product(CatalogIds.topRing) case final ring?) ...[
               const SizedBox(height: 20),
-              JumpRingCard(key: i == 0 ? _ringKey : null, product: p),
+              // Hanya ring 10 mm yang punya kartu; ring 6 mm ikut otomatis.
+              JumpRingCard(key: _ringKey, product: ring),
             ],
         ],
       ),

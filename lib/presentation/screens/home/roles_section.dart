@@ -164,7 +164,7 @@ class _RolePanel extends ConsumerWidget {
         );
       case ProductRole.chain:
         final counts = {
-          for (final p in catalog.byRole(role)) p.slotCount,
+          for (final p in catalog.byRole(role)) p.charmCapacity,
         }.toList()..sort();
         final last = '${counts.removeLast()}';
         return l10n.roleChainBody(
@@ -228,7 +228,7 @@ class _RolePanel extends ConsumerWidget {
           spacing: 6,
           runSpacing: 6,
           children: [
-            for (final c in product.allowedColors)
+            for (final c in product.selectableColors)
               InfoChip(c.label.of(context.lang), color: c),
           ],
         ),
